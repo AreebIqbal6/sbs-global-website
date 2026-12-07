@@ -1,0 +1,21 @@
+{
+  "name": "SBS Globals",
+  "short_name": "SBS Globals",
+  "description": "Independent International Accord, Social/ESG & ISO Management Systems Consultancy.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0A4D33",
+  "icons": [
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

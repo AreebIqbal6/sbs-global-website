@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "SBS Inter";
+  src: url("/fonts/inter-variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "SBS Mono";
+  src: url("/fonts/jetbrains-mono-variable.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme inline {
+  --font-display: "SBS Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, sans-serif;
+  --font-sans: "SBS Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, sans-serif;
+  --font-mono: "SBS Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-pine: #0A4D33;
+  --color-pine-deep: #072E1E;
+  --color-pine-hover: #083D28;
+  --color-viridian: #158052;
+  --color-mint-soft: #EBF4EE;
+  --color-sage-mist: #F5F7F5;
+  --color-ink: #0C1510;
+  --color-ink-muted: #4C5B53;
+  --color-hairline: #DDE5DF;
+}
+
+:root {
+  --ease-expo: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-fluid: cubic-bezier(0.32, 0.72, 0, 1);
+  color-scheme: light;
+}
+
+html {
+  scroll-padding-top: 5.5rem;
+  background-color: #FFFFFF;
+  color: #0C1510;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: #FFFFFF;
+  color: #0C1510;
+  font-family: "SBS Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, sans-serif;
+  overflow-x: clip;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: "SBS Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, sans-serif;
+  letter-spacing: -0.028em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.btn-pill {
+  transition: transform 180ms var(--ease-expo), background-color 200ms ease, border-color 200ms ease, color 200ms ease;
+}
+.btn-pill:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+/* Smooth reveal strictly AFTER @ybouane/liquidglass draws its first real WebGL frame (zero flat-box flash, zero geometry shift) */
+[data-liquid-ready="false"] > .sbs-liquid-shell {
+  opacity: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+[data-liquid-ready="true"] > .sbs-liquid-shell {
+  opacity: 1;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  transition: opacity 140ms ease-out;
+}
+
+/* Clean architectural card framing */
+.bezel-shell {
+  background: transparent;
+  padding: 0;
+  border: 0;
+  border-radius: 0.75rem;
+}
+
+.bezel-core {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid #DDE5DF;
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 2px rgba(12, 21, 16, 0.04);
+}
+
+/* Keyboard focus ring */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+  outline: 2px solid #0A4D33;
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #F5F7F5;
+}
+::-webkit-scrollbar-thumb {
+  background: #C4D4CA;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #0A4D33;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+}
