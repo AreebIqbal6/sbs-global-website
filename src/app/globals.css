@@ -54,6 +54,14 @@ body {
   overflow-x: clip;
 }
 
+/* Hide OS pointer strictly while WebGL Liquid Glass cursor is active inside viewport (desktop fine pointer only) */
+@media (pointer: fine) {
+  html.sbs-liquid-cursor-active,
+  html.sbs-liquid-cursor-active * {
+    cursor: none !important;
+  }
+}
+
 h1, h2, h3, h4, .font-display {
   font-family: "SBS Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, sans-serif;
   letter-spacing: -0.028em;

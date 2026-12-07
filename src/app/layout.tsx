@@ -3,6 +3,7 @@ import { Toaster } from "sonner";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
+import { LiquidGlassCursor } from "@/components/LiquidGlassCursor";
 import { SITE_CONFIG } from "@/data/sbs-data";
 import "./globals.css";
 
@@ -115,6 +116,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen flex flex-col bg-white text-ink antialiased selection:bg-pine selection:text-white">
         <SmoothScrollProvider />
+        <LiquidGlassCursor />
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2.5 focus:rounded-md focus:bg-pine focus:text-white focus:text-sm focus:font-semibold"
