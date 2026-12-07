@@ -186,6 +186,7 @@ function seededRandom(seed: number) {
 export function ThreeComplianceGlobe() {
   const canvasHostRef = useRef<HTMLDivElement>(null);
   const [activeHubId, setActiveHubId] = useState<string>(CORRIDOR_HUBS[0].id);
+  const [shouldBoot, setShouldBoot] = useState(false);
   const targetRotRef = useRef(targetAnglesForLatLon(CORRIDOR_HUBS[0].lat, CORRIDOR_HUBS[0].lon));
   const activeHubRef = useRef<string>(CORRIDOR_HUBS[0].id);
   const isManualRef = useRef(false);
@@ -200,6 +201,27 @@ export function ThreeComplianceGlobe() {
   };
 
   useEffect(() => {
+    const host = canvasHostRef.current;
+    if (!host || typeof window === "undefined") return;
+    if (typeof IntersectionObserver === "undefined") {
+      setShouldBoot(true);
+      return;
+    }
+    const bootObserver = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setShouldBoot(true);
+          bootObserver.disconnect();
+        }
+      },
+      { rootMargin: "450px 0px" }
+    );
+    bootObserver.observe(host);
+    return () => bootObserver.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!shouldBoot) return;
     const host = canvasHostRef.current;
     if (!host || typeof window === "undefined") return;
 
@@ -218,7 +240,7 @@ export function ThreeComplianceGlobe() {
 
     const width = host.clientWidth || 580;
     const height = host.clientHeight || 580;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     renderer.setPixelRatio(dpr);
     renderer.setSize(width, height);
     renderer.setClearColor(0x000000, 0);
@@ -251,7 +273,7 @@ export function ThreeComplianceGlobe() {
     scene.add(spaceGroup);
 
     const rand = seededRandom(20261207);
-    const STAR_COUNT = 2400;
+    const STAR_COUNT = 1000;
     const starPositions = new Float32Array(STAR_COUNT * 3);
     const starSizes = new Float32Array(STAR_COUNT);
     const starPhases = new Float32Array(STAR_COUNT);
@@ -346,7 +368,6 @@ export function ThreeComplianceGlobe() {
     const nebulaConfigs = [
       { pos: [-8.5, 5.2, -26], scale: [26, 12, 1] },
       { pos: [6.8, -4.6, -28], scale: [24, 11, 1] },
-      { pos: [0.5, 1.4, -30], scale: [30, 14, 1] },
     ];
     const nebulaMat = new THREE.SpriteMaterial({
       map: nebulaTex,
@@ -392,7 +413,7 @@ export function ThreeComplianceGlobe() {
     const specularMap = loader.load("/textures/earth-water.png");
 
     // 1. Real NASA Blue Marble Earth Sphere
-    const earthGeo = new THREE.SphereGeometry(RADIUS, 64, 64);
+    const earthGeo = new THREE.SphereGeometry(RADIUS, 44, 44);
     const earthMat = new THREE.MeshPhongMaterial({
       map: colorMap,
       bumpMap,
@@ -405,7 +426,7 @@ export function ThreeComplianceGlobe() {
     globeGroup.add(earthMesh);
 
     // 2. Rayleigh Atmospheric Rim Halo (Fresnel BackSide GLSL shader aligned with globe center)
-    const atmosGeo = new THREE.SphereGeometry(RADIUS * 1.09, 48, 48);
+    const atmosGeo = new THREE.SphereGeometry(RADIUS * 1.09, 32, 32);
     const atmosMat = new THREE.ShaderMaterial({
       vertexShader: ATMOSPHERE_VERTEX,
       fragmentShader: ATMOSPHERE_FRAGMENT,
@@ -472,7 +493,7 @@ export function ThreeComplianceGlobe() {
       mid.normalize().multiplyScalar(RADIUS + 0.24 + dist * 0.16);
 
       const curve = new THREE.QuadraticBezierCurve3(start, mid, end);
-      const tubeGeo = new THREE.TubeGeometry(curve, 48, 0.0085, 8, false);
+      const tubeGeo = new THREE.TubeGeometry(curve, 28, 0.0085, 6, false);
       const tubeMat = new THREE.MeshBasicMaterial({
         color: 0x6ee7b7,
         transparent: true,
@@ -540,6 +561,7 @@ export function ThreeComplianceGlobe() {
 
     let rafId = 0;
     const startTime = performance.now();
+    let lastRender = startTime;
 
     const renderFrame = () => {
       const elapsed = (performance.now() - startTime) * 0.001;
@@ -577,9 +599,18 @@ export function ThreeComplianceGlobe() {
 
     renderFrame();
 
-    const animate = () => {
+    const animate = (now: number) => {
       rafId = window.requestAnimationFrame(animate);
       if (prefersReduced || !isVisible || document.hidden) return;
+      const isInteracting =
+        isDragging ||
+        Math.abs(velX) > 0.0008 ||
+        Math.abs(velY) > 0.0008 ||
+        (!isManualRef.current &&
+          (Math.abs(targetRotRef.current.rotY - globeGroup.rotation.y) > 0.006 ||
+            Math.abs(targetRotRef.current.rotX - globeGroup.rotation.x) > 0.006));
+      if (!isInteracting && now - lastRender < 32) return;
+      lastRender = now;
       renderFrame();
     };
 
@@ -600,7 +631,7 @@ export function ThreeComplianceGlobe() {
         host.removeChild(renderer.domElement);
       }
     };
-  }, []);
+  }, [shouldBoot]);
 
   return (
     <div className="rounded-xl bg-[#071A12] text-white border border-emerald-950 overflow-hidden">

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 
 const CANVAS_CSS = 40;
 const HOTSPOT_X = 9;
@@ -244,8 +245,10 @@ function drawCoverCrop(
  * - Smooth GPU rAF position glide + spring viewport enter/exit animation.
  */
 export function LiquidGlassCursor() {
+  const pathname = usePathname();
   const outerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const rebuildCacheRef = useRef<(() => void) | null>(null);
   const [visible, setVisible] = useState(false);
   const [hoverInteractive, setHoverInteractive] = useState(false);
   const [pressed, setPressed] = useState(false);
@@ -382,6 +385,7 @@ export function LiquidGlassCursor() {
     };
 
     rebuildBackdropCache();
+    rebuildCacheRef.current = rebuildBackdropCache;
     const initialSettle = window.setTimeout(rebuildBackdropCache, 700);
 
     const paintFromCache = (cx: number, cy: number) => {
@@ -628,7 +632,6 @@ export function LiquidGlassCursor() {
     };
     const onScroll = () => {
       if (active) ensureLoop();
-      scheduleCacheRefresh();
     };
     const onResize = () => scheduleCacheRefresh();
 
@@ -644,6 +647,7 @@ export function LiquidGlassCursor() {
     window.addEventListener("resize", onResize, { passive: true });
 
     return () => {
+      rebuildCacheRef.current = null;
       window.clearTimeout(initialSettle);
       if (cacheTimer !== null) window.clearTimeout(cacheTimer);
       if (rafId) window.cancelAnimationFrame(rafId);
@@ -665,6 +669,16 @@ export function LiquidGlassCursor() {
       gl.deleteShader(fs);
     };
   }, []);
+
+  // Refresh cached section/image geometry cleanly whenever the user navigates routes
+  useEffect(() => {
+    const t1 = window.setTimeout(() => rebuildCacheRef.current?.(), 180);
+    const t2 = window.setTimeout(() => rebuildCacheRef.current?.(), 750);
+    return () => {
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+    };
+  }, [pathname]);
 
   const isShown = supported && visible && !overTextInput;
   const targetScale = !isShown ? 0.22 : pressed ? 0.9 : hoverInteractive ? 1.08 : 1;

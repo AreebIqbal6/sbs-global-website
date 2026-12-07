@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { BrandMark } from "@/components/BrandMark";
 import { SITE_CONFIG } from "@/data/sbs-data";
+import { scrollPageToTop } from "@/components/SmoothScrollProvider";
 
 const EASE_FLUID: [number, number, number, number] = [0.32, 0.72, 0, 1];
 
@@ -62,6 +63,17 @@ export function Header() {
     return current === target;
   };
 
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    setMobileOpen(false);
+    setDropdownOpen(false);
+    if (isActive(href)) {
+      e.preventDefault();
+      scrollPageToTop(true);
+    } else if (!href.includes("#")) {
+      scrollPageToTop(false);
+    }
+  };
+
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 bg-white border-b transition-shadow duration-200 ${
@@ -70,7 +82,12 @@ export function Header() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[88px] flex items-center justify-between gap-6">
         {/* Official SBS Globals Logo */}
-        <Link href="/" aria-label="SBS Globals Home" className="relative z-50 shrink-0">
+        <Link
+          href="/"
+          aria-label="SBS Globals Home"
+          onClick={(e) => handleNavClick(e, "/")}
+          className="relative z-50 shrink-0"
+        >
           <BrandMark compact={scrolled} />
         </Link>
 
@@ -79,6 +96,7 @@ export function Header() {
           <Link
             href="/"
             aria-current={isActive("/") ? "page" : undefined}
+            onClick={(e) => handleNavClick(e, "/")}
             className={`whitespace-nowrap px-3.5 py-2 rounded-md text-[13.5px] font-medium transition-colors ${
               isActive("/")
                 ? "text-pine font-semibold bg-sage-mist"
@@ -147,6 +165,7 @@ export function Header() {
                       <Link
                         key={item.href}
                         href={item.href}
+                        onClick={(e) => handleNavClick(e, item.href)}
                         className="group flex items-center justify-between gap-3 px-3.5 py-3 rounded-md hover:bg-sage-mist transition-colors"
                       >
                         <div>
@@ -178,6 +197,7 @@ export function Header() {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
+                onClick={(e) => handleNavClick(e, item.href)}
                 className={`whitespace-nowrap px-3.5 py-2 rounded-md text-[13.5px] font-medium transition-colors ${
                   active
                     ? "text-pine font-semibold bg-sage-mist"
@@ -256,6 +276,7 @@ export function Header() {
                 <Link
                   key={item.href}
                   href={item.href}
+                  onClick={(e) => handleNavClick(e, item.href)}
                   className={`flex items-center justify-between py-4 border-b border-hairline text-xl font-semibold tracking-tight ${
                     isActive(item.href) ? "text-pine" : "text-ink"
                   }`}

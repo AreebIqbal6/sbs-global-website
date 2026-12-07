@@ -12,6 +12,7 @@ interface InteractiveBackdropProps {
   objectPositionClass?: string;
   priority?: boolean;
   stickyViewport?: boolean;
+  disableOrb?: boolean;
 }
 
 /**
@@ -31,6 +32,7 @@ export function InteractiveBackdrop({
   objectPositionClass = "object-center",
   priority = false,
   stickyViewport = false,
+  disableOrb = false,
 }: InteractiveBackdropProps) {
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -111,15 +113,17 @@ export function InteractiveBackdrop({
       />
 
       {/* Layer 3: Soft cursor-following emerald ambient light field */}
-      <motion.div
-        style={{
-          x: orbX,
-          y: orbY,
-          background:
-            "radial-gradient(circle, rgba(21, 128, 82, 0.16) 0%, rgba(10, 77, 51, 0.06) 42%, transparent 72%)",
-        }}
-        className="absolute top-0 left-0 w-[480px] h-[480px] rounded-full will-change-transform"
-      />
+      {!disableOrb && (
+        <motion.div
+          style={{
+            x: orbX,
+            y: orbY,
+            background:
+              "radial-gradient(circle, rgba(21, 128, 82, 0.16) 0%, rgba(10, 77, 51, 0.06) 42%, transparent 72%)",
+          }}
+          className="absolute top-0 left-0 w-[480px] h-[480px] rounded-full will-change-transform"
+        />
+      )}
 
       {/* Balanced readability veil */}
       <div className={`absolute inset-0 bg-gradient-to-b ${tintClass}`} />

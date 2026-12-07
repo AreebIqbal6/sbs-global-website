@@ -226,8 +226,8 @@ export default function HomePage() {
         <InteractiveBackdrop
           imageSrc="/images/bg-global-export-corridor.jpg"
           opacityClass="opacity-[0.22]"
-          strength={34}
-          stickyViewport
+          strength={24}
+          disableOrb
           tintClass="from-[#E6EFEA]/68 via-[#E6EFEA]/46 to-[#E6EFEA]/72"
         />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">

@@ -109,12 +109,15 @@ export function LiquidGlassHero() {
 
   const activeSlide = HERO_SLIDES[activeSlideIdx];
 
-  // Preload alternate scenes in background so switching is instantaneous & silky smooth
+  // Defer preloading secondary scenes until after the initial paint & primary WebGL glass boot
   useEffect(() => {
-    HERO_SLIDES.forEach((slide) => {
-      const preload = new window.Image();
-      preload.src = slide.src;
-    });
+    const timer = window.setTimeout(() => {
+      HERO_SLIDES.slice(1).forEach((slide) => {
+        const preload = new window.Image();
+        preload.src = slide.src;
+      });
+    }, 1800);
+    return () => window.clearTimeout(timer);
   }, []);
 
   useEffect(() => {
