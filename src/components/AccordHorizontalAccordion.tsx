@@ -201,10 +201,10 @@ export function AccordHorizontalAccordion() {
                     </ul>
                   </div>
 
-                  {/* Collapsed Slice Label: fixed compact width, vanishes instantly on expand */}
+                  {/* Collapsed Slice Label: fits cleanly inside collapsed slice inner width with zero edge clipping */}
                   <div
                     aria-hidden={expanded}
-                    className={`absolute left-0 bottom-0 w-[165px] xl:w-[190px] space-y-1.5 transition-[opacity,transform] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[opacity,transform] ${
+                    className={`absolute left-0 bottom-0 w-[132px] xl:w-[144px] space-y-1.5 transition-[opacity,transform] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[opacity,transform] ${
                       expanded
                         ? "opacity-0 translate-y-1 duration-[90ms] delay-0 pointer-events-none"
                         : "opacity-100 translate-y-0 duration-[280ms] delay-[200ms] pointer-events-auto"
