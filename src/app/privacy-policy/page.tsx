@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SITE_CONFIG } from "@/data/sbs-data";
+import { InteractiveBackdrop } from "@/components/InteractiveBackdrop";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -13,8 +14,15 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
-    <div className="bg-white pt-32 sm:pt-40 pb-20">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+    <div className="relative bg-[#EEF4F0] pt-32 sm:pt-40 pb-20 overflow-x-clip">
+      <InteractiveBackdrop
+        imageSrc="/images/bg-governance-atrium.jpg"
+        opacityClass="opacity-[0.24]"
+        strength={30}
+        tintClass="from-[#EEF4F0]/64 via-[#EEF4F0]/46 to-[#EEF4F0]/72"
+      />
+      <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="rounded-2xl bg-white/95 border border-hairline p-7 sm:p-10 shadow-[0_12px_36px_-24px_rgba(7,46,30,0.18)] space-y-8">
         <div className="space-y-3 border-b border-hairline pb-6">
           <nav aria-label="Breadcrumb" className="text-xs text-ink-muted">
             <Link href="/" className="hover:text-pine">
@@ -77,6 +85,7 @@ export default function PrivacyPolicyPage() {
               .
             </p>
           </section>
+        </div>
         </div>
       </div>
     </div>

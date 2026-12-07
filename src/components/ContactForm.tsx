@@ -232,7 +232,7 @@ export function ContactForm() {
 
       setStatus("fallback");
       setFeedback(
-        "Direct server mail relay activates once hosted on cPanel PHP. Use the button below to dispatch this pre-filled brief immediately."
+        "Direct server mail relay is temporarily unavailable. Use the button below to dispatch this pre-filled brief immediately."
       );
     } catch {
       setStatus("fallback");

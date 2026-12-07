@@ -4,6 +4,7 @@ import { Clock, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
 import { SITE_CONFIG } from "@/data/sbs-data";
 import { ContactForm } from "@/components/ContactForm";
 import { SpotlightCard } from "@/components/SpotlightCard";
+import { InteractiveBackdrop } from "@/components/InteractiveBackdrop";
 
 export const metadata: Metadata = {
   title: "Contact & Proposal Desk",
@@ -16,30 +17,81 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="bg-white w-full overflow-x-clip">
-      <section className="pt-32 sm:pt-40 pb-12 sm:pb-16 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
-          <nav aria-label="Breadcrumb" className="text-xs text-ink-muted">
+    <div className="bg-[#EEF4F0] w-full overflow-x-clip">
+      <section className="relative pt-32 sm:pt-40 pb-14 sm:pb-18 bg-[#EEF4F0]">
+        <InteractiveBackdrop
+          imageSrc="/images/bg-global-export-corridor.jpg"
+          opacityClass="opacity-[0.28]"
+          strength={34}
+          priority
+          tintClass="from-[#EEF4F0]/58 via-[#EEF4F0]/36 to-[#EEF4F0]/66"
+        />
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <nav aria-label="Breadcrumb" className="mb-8 text-xs text-ink-muted">
             <Link href="/" className="hover:text-pine">
               Home
             </Link>{" "}
             <span className="mx-1.5">/</span>
             <span className="text-ink font-medium">Contact</span>
           </nav>
-          <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.85rem] font-bold text-ink max-w-3xl leading-[1.04]">
-            Start your compliance{" "}
-            <span className="text-pine">engagement today.</span>
-          </h1>
-          <p className="text-base sm:text-lg text-ink-muted max-w-2xl leading-relaxed">
-            Connect directly with our engineering and advisory desks in Faisalabad and Riyadh to
-            schedule a pre-inspection assessment, CAP remediation review, or corporate training
-            cohort.
-          </p>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div className="lg:col-span-7 space-y-5">
+              <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.85rem] font-bold text-ink leading-[1.04]">
+                Start your compliance{" "}
+                <span className="text-pine">engagement today.</span>
+              </h1>
+              <p className="text-base sm:text-lg text-ink-muted max-w-2xl leading-relaxed">
+                Connect directly with our engineering and advisory desks in Faisalabad and Riyadh to
+                schedule a pre-inspection assessment, CAP remediation review, or corporate training
+                cohort.
+              </p>
+            </div>
+
+            <div className="lg:col-span-5">
+              <div className="bezel-shell">
+                <div className="bezel-core overflow-hidden">
+                  <img
+                    src="/images/hero-liquid-backdrop.jpg"
+                    alt="SBS Globals regional consultancy hubs in Faisalabad and Riyadh"
+                    width={960}
+                    height={720}
+                    fetchPriority="high"
+                    className="w-full h-44 object-cover"
+                  />
+                  <div className="p-6 grid grid-cols-2 gap-4 bg-pine-deep text-white">
+                    <div>
+                      <p className="font-display text-xl font-bold text-emerald-300">&lt; 24 Hours</p>
+                      <p className="text-xs text-emerald-100/80 mt-0.5">Technical Desk SLA</p>
+                    </div>
+                    <div>
+                      <p className="font-display text-xl font-bold text-emerald-300">2 Desks</p>
+                      <p className="text-xs text-emerald-100/80 mt-0.5">Faisalabad HQ · Riyadh</p>
+                    </div>
+                    <div>
+                      <p className="font-display text-xl font-bold text-emerald-300">4 Modes</p>
+                      <p className="text-xs text-emerald-100/80 mt-0.5">Audit · Cohort · ISO · Desk</p>
+                    </div>
+                    <div>
+                      <p className="font-display text-xl font-bold text-emerald-300">NDA Ready</p>
+                      <p className="text-xs text-emerald-100/80 mt-0.5">Confidential File Handling</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section className="py-12 sm:py-20 bg-sage-mist border-t border-hairline/70">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <section className="relative py-12 sm:py-20 bg-[#E8F0EB] border-t border-hairline/70">
+        <InteractiveBackdrop
+          imageSrc="/images/bg-advisory-architecture.jpg"
+          opacityClass="opacity-[0.25]"
+          strength={32}
+          tintClass="from-[#E8F0EB]/66 via-[#E8F0EB]/44 to-[#E8F0EB]/70"
+        />
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-7">
             <ContactForm />
           </div>

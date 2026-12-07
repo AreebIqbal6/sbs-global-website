@@ -10,6 +10,7 @@ interface InteractiveBackdropProps {
   strength?: number;
   tintClass?: string;
   objectPositionClass?: string;
+  priority?: boolean;
 }
 
 /**
@@ -27,6 +28,7 @@ export function InteractiveBackdrop({
   strength = 36,
   tintClass = "from-[#F2F7F4]/62 via-[#F2F7F4]/40 to-[#F2F7F4]/66",
   objectPositionClass = "object-center",
+  priority = false,
 }: InteractiveBackdropProps) {
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -92,7 +94,8 @@ export function InteractiveBackdrop({
         <img
           src={imageSrc}
           alt={imageAlt}
-          loading="lazy"
+          loading={priority ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : "auto"}
           className={`w-full h-full object-cover ${objectPositionClass} ${opacityClass}`}
         />
       </motion.div>

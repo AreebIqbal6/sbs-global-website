@@ -5,6 +5,7 @@ import { SITE_CONFIG } from "@/data/sbs-data";
 import { SpotlightCard } from "@/components/SpotlightCard";
 import { AnimatedMetric } from "@/components/AnimatedMetric";
 import { ScrollRevealShell } from "@/components/ScrollRevealShell";
+import { InteractiveBackdrop } from "@/components/InteractiveBackdrop";
 
 export const metadata: Metadata = {
   title: "About",
@@ -47,9 +48,16 @@ const ABOUT_METRICS = [
 
 export default function AboutPage() {
   return (
-    <div className="bg-white w-full overflow-x-clip">
-      <section className="pt-32 sm:pt-40 pb-16 sm:pb-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+    <div className="bg-[#EEF4F0] w-full overflow-x-clip">
+      <section className="relative pt-32 sm:pt-40 pb-16 sm:pb-20 bg-[#EEF4F0]">
+        <InteractiveBackdrop
+          imageSrc="/images/bg-advisory-architecture.jpg"
+          opacityClass="opacity-[0.28]"
+          strength={34}
+          priority
+          tintClass="from-[#EEF4F0]/58 via-[#EEF4F0]/36 to-[#EEF4F0]/66"
+        />
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <nav aria-label="Breadcrumb" className="text-xs text-ink-muted">
             <Link href="/" className="hover:text-pine">
               Home
@@ -104,8 +112,14 @@ export default function AboutPage() {
       </section>
 
       {/* Mission, Vision, Independence — Zero AI Icon Boxes */}
-      <section className="py-20 bg-sage-mist border-t border-hairline/70">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="relative py-20 bg-[#E8F0EB] border-t border-hairline/70">
+        <InteractiveBackdrop
+          imageSrc="/images/bg-governance-atrium.jpg"
+          opacityClass="opacity-[0.24]"
+          strength={32}
+          tintClass="from-[#E8F0EB]/66 via-[#E8F0EB]/44 to-[#E8F0EB]/70"
+        />
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <ScrollRevealShell className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
               {
@@ -139,8 +153,14 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="py-24 bg-white border-t border-hairline/70">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <section className="relative py-24 bg-[#EEF4F0] border-t border-hairline/70">
+        <InteractiveBackdrop
+          imageSrc="/images/bg-engineering-blueprints.jpg"
+          opacityClass="opacity-[0.26]"
+          strength={32}
+          tintClass="from-[#EEF4F0]/66 via-[#EEF4F0]/44 to-[#EEF4F0]/70"
+        />
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <h2 className="font-display text-3xl sm:text-5xl font-bold text-ink max-w-2xl leading-tight">
             Four-Phase Execution Methodology
           </h2>
@@ -163,8 +183,14 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="py-20 bg-white border-t border-hairline/70">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <section className="relative py-20 bg-[#E8F0EB] border-t border-hairline/70">
+        <InteractiveBackdrop
+          imageSrc="/images/bg-compliance-inspection.jpg"
+          opacityClass="opacity-[0.24]"
+          strength={30}
+          tintClass="from-[#E8F0EB]/68 via-[#E8F0EB]/46 to-[#E8F0EB]/72"
+        />
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="max-w-2xl space-y-3">
             <p className="text-xs font-mono uppercase tracking-[0.18em] text-viridian">
               Leadership &amp; Practice Specialists
@@ -189,8 +215,14 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="py-20 bg-sage-mist border-t border-hairline/70">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <section className="relative py-20 bg-[#EEF4F0] border-t border-hairline/70">
+        <InteractiveBackdrop
+          imageSrc="/images/bg-global-export-corridor.jpg"
+          opacityClass="opacity-[0.26]"
+          strength={32}
+          tintClass="from-[#EEF4F0]/64 via-[#EEF4F0]/42 to-[#EEF4F0]/68"
+        />
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-ink">
               Operating across Pakistan &amp; Saudi Arabia

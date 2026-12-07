@@ -4,6 +4,15 @@ import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { CORE_SERVICES, ISO_MATRIX } from "@/data/sbs-data";
 import { SpotlightCard } from "@/components/SpotlightCard";
 import { ScrollRevealShell } from "@/components/ScrollRevealShell";
+import { AnimatedMetric } from "@/components/AnimatedMetric";
+import { InteractiveBackdrop } from "@/components/InteractiveBackdrop";
+
+const SERVICES_HERO_METRICS = [
+  { value: 4, suffix: " Divisions", label: "Accord · ESG · ISO · Monitoring" },
+  { value: 8, suffix: "+", label: "ISO & Sectoral Frameworks" },
+  { value: 2, suffix: " Hubs", label: "Faisalabad HQ & Riyadh Desk" },
+  { value: 100, suffix: "%", label: "Independent Advisory Scope" },
+] as const;
 
 export const metadata: Metadata = {
   title: "Consultancy, Monitoring & ISO Management Systems Services",
@@ -16,31 +25,93 @@ export const metadata: Metadata = {
 
 export default function ServicesPage() {
   return (
-    <div className="bg-white w-full overflow-x-clip">
-      <section className="pt-32 sm:pt-40 pb-16 sm:pb-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-          <nav aria-label="Breadcrumb" className="text-xs text-ink-muted">
+    <div className="bg-[#EEF4F0] w-full overflow-x-clip">
+      <section className="relative pt-32 sm:pt-40 pb-20 sm:pb-24 bg-[#EEF4F0]">
+        <InteractiveBackdrop
+          imageSrc="/images/bg-advisory-architecture.jpg"
+          opacityClass="opacity-[0.28]"
+          strength={34}
+          priority
+          tintClass="from-[#EEF4F0]/58 via-[#EEF4F0]/36 to-[#EEF4F0]/66"
+        />
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <nav aria-label="Breadcrumb" className="mb-8 text-xs text-ink-muted">
             <Link href="/" className="hover:text-pine">
               Home
             </Link>{" "}
             <span className="mx-1.5">/</span>
             <span className="text-ink font-medium">Services</span>
           </nav>
-          <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.85rem] font-bold text-ink max-w-4xl leading-[1.04]">
-            Management systems &amp; compliance{" "}
-            <span className="text-pine">built to pass scrutiny.</span>
-          </h1>
-          <p className="text-base sm:text-lg text-ink-muted max-w-3xl leading-relaxed">
-            Structured across four operational divisions, SBS Globals aligns factory operations,
-            value chains, and corporate enterprises with International Accord, Social &amp; ESG, and
-            ISO standards.
-          </p>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div className="lg:col-span-7 space-y-6">
+              <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.85rem] font-bold text-ink leading-[1.04]">
+                Management systems &amp; compliance{" "}
+                <span className="text-pine">built to pass scrutiny.</span>
+              </h1>
+              <p className="text-base sm:text-lg text-ink-muted max-w-2xl leading-relaxed">
+                Structured across four operational divisions, SBS Globals aligns factory operations,
+                value chains, and corporate enterprises with International Accord, Social &amp; ESG,
+                and ISO standards.
+              </p>
+              <div className="flex flex-wrap items-center gap-3.5 pt-2">
+                <Link
+                  href="/contact/?mode=iso"
+                  className="btn-pill group inline-flex items-center gap-3.5 pl-6 pr-2 py-2 rounded-full bg-pine hover:bg-pine-hover text-white text-sm font-semibold"
+                >
+                  <span>Request ISO &amp; compliance scope</span>
+                  <span className="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                    <ArrowUpRight size={15} />
+                  </span>
+                </Link>
+                <a
+                  href="#iso-systems"
+                  className="btn-pill inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/90 hover:bg-white text-pine text-sm font-semibold border border-hairline shadow-xs"
+                >
+                  <span>Browse ISO matrix</span>
+                  <ArrowUpRight size={14} />
+                </a>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5">
+              <div className="bezel-shell">
+                <div className="bezel-core overflow-hidden">
+                  <img
+                    src="/images/bg-iso-precision-lab.jpg"
+                    alt="ISO management systems engineering and quality verification facility"
+                    width={1920}
+                    height={1080}
+                    fetchPriority="high"
+                    className="w-full h-64 object-cover"
+                  />
+                  <div className="p-6 grid grid-cols-2 gap-5 bg-pine-deep text-white">
+                    {SERVICES_HERO_METRICS.map((stat) => (
+                      <div key={stat.label}>
+                        <p className="font-display text-2xl font-bold text-emerald-300">
+                          <AnimatedMetric value={stat.value} suffix={stat.suffix} />
+                        </p>
+                        <p className="text-xs text-emerald-100/80 mt-0.5">{stat.label}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
       {/* Flagship Practices */}
-      <section className="py-20 bg-sage-mist border-t border-hairline/70">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <section className="relative py-20 bg-[#E8F0EB] border-t border-hairline/70">
+        <InteractiveBackdrop
+          imageSrc="/images/bg-industrial-steel-hall.jpg"
+          opacityClass="opacity-[0.24]"
+          strength={32}
+          objectPositionClass="object-top"
+          tintClass="from-[#E8F0EB]/66 via-[#E8F0EB]/44 to-[#E8F0EB]/70"
+        />
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <h2 className="font-display text-3xl sm:text-4xl font-bold text-ink">
             International Accord &amp; Social / ESG Practices
           </h2>
@@ -84,8 +155,14 @@ export default function ServicesPage() {
       </section>
 
       {/* ISO Matrix */}
-      <section id="iso-systems" className="py-24 bg-white border-t border-hairline/70">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <section id="iso-systems" className="relative py-24 bg-[#EEF4F0] border-t border-hairline/70">
+        <InteractiveBackdrop
+          imageSrc="/images/bg-engineering-blueprints.jpg"
+          opacityClass="opacity-[0.26]"
+          strength={32}
+          tintClass="from-[#EEF4F0]/66 via-[#EEF4F0]/44 to-[#EEF4F0]/70"
+        />
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="max-w-2xl space-y-3">
             <h2 className="font-display text-3xl sm:text-5xl font-bold text-ink">
               ISO &amp; Sectoral Standards
@@ -118,8 +195,14 @@ export default function ServicesPage() {
       </section>
 
       {/* Monitoring & Advisory — Zero AI Icon Boxes */}
-      <section id="monitoring-auditing" className="py-24 bg-sage-mist border-t border-hairline/70">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section id="monitoring-auditing" className="relative py-24 bg-[#E8F0EB] border-t border-hairline/70">
+        <InteractiveBackdrop
+          imageSrc="/images/bg-global-export-corridor.jpg"
+          opacityClass="opacity-[0.24]"
+          strength={30}
+          tintClass="from-[#E8F0EB]/66 via-[#E8F0EB]/44 to-[#E8F0EB]/70"
+        />
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <ScrollRevealShell className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {[
               {

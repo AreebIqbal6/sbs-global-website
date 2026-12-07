@@ -5,6 +5,7 @@ import { ACCORD_DATA } from "@/data/sbs-data";
 import { SpotlightCard } from "@/components/SpotlightCard";
 import { AnimatedMetric } from "@/components/AnimatedMetric";
 import { ScrollRevealShell } from "@/components/ScrollRevealShell";
+import { InteractiveBackdrop } from "@/components/InteractiveBackdrop";
 
 export const metadata: Metadata = {
   title: "International Accord & Pakistan Accord Consultancy Services",
@@ -51,15 +52,23 @@ const WORKPLACE_TRACKS = [
 
 export default function InternationalAccordPage() {
   return (
-    <div className="bg-white w-full overflow-x-clip">
+    <div className="bg-[#EEF4F0] w-full overflow-x-clip">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
 
       {/* Editorial Hero */}
-      <section className="relative pt-32 sm:pt-40 pb-20 sm:pb-24 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="relative pt-32 sm:pt-40 pb-20 sm:pb-24 bg-[#EEF4F0]">
+        <InteractiveBackdrop
+          imageSrc="/images/bg-industrial-steel-hall.jpg"
+          opacityClass="opacity-[0.28]"
+          strength={34}
+          priority
+          objectPositionClass="object-top"
+          tintClass="from-[#EEF4F0]/58 via-[#EEF4F0]/36 to-[#EEF4F0]/66"
+        />
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <nav aria-label="Breadcrumb" className="mb-8 text-xs text-ink-muted">
             <Link href="/" className="hover:text-pine">
               Home
@@ -80,7 +89,7 @@ export default function InternationalAccordPage() {
 
               <div className="flex flex-wrap items-center gap-3.5 pt-2">
                 <Link
-                  href="/contact/?standard=International%20Accord"
+                  href="/contact/?mode=audit&standard=International%20Accord"
                   className="btn-pill group inline-flex items-center gap-3.5 pl-6 pr-2 py-2 rounded-full bg-pine hover:bg-pine-hover text-white text-sm font-semibold"
                 >
                   <span>Request pre-inspection audit</span>
@@ -92,7 +101,7 @@ export default function InternationalAccordPage() {
                   href="https://internationalaccord.org/countries/pakistan/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-pill inline-flex items-center gap-2 px-6 py-3 rounded-full bg-sage-mist hover:bg-mint-soft text-pine text-sm font-semibold border border-hairline"
+                  className="btn-pill inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/90 hover:bg-white text-pine text-sm font-semibold border border-hairline shadow-xs"
                 >
                   <span>Official Pakistan Accord</span>
                   <ExternalLink size={14} />
@@ -129,8 +138,14 @@ export default function InternationalAccordPage() {
       </section>
 
       {/* Context Narrative */}
-      <section className="py-20 bg-sage-mist border-t border-hairline/70">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <section className="relative py-20 bg-[#E8F0EB] border-t border-hairline/70">
+        <InteractiveBackdrop
+          imageSrc="/images/bg-engineering-blueprints.jpg"
+          opacityClass="opacity-[0.26]"
+          strength={32}
+          tintClass="from-[#E8F0EB]/66 via-[#E8F0EB]/44 to-[#E8F0EB]/70"
+        />
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-5">
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-ink leading-tight">
               Turning complex Accord inspection reports into verified CAP closure
@@ -149,8 +164,14 @@ export default function InternationalAccordPage() {
       </section>
 
       {/* 4 Engineering Pillars — Zero AI Icon Boxes */}
-      <section className="py-24 sm:py-28 bg-white border-t border-hairline/70">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <section className="relative py-24 sm:py-28 bg-[#EEF4F0] border-t border-hairline/70">
+        <InteractiveBackdrop
+          imageSrc="/images/bg-compliance-inspection.jpg"
+          opacityClass="opacity-[0.22]"
+          strength={30}
+          tintClass="from-[#EEF4F0]/68 via-[#EEF4F0]/48 to-[#EEF4F0]/72"
+        />
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="max-w-2xl space-y-3">
             <h2 className="font-display text-3xl sm:text-5xl font-bold text-ink leading-tight">
               Four Mandatory Engineering Disciplines
@@ -202,8 +223,14 @@ export default function InternationalAccordPage() {
       </section>
 
       {/* Workplace Programs & Independence Notice */}
-      <section className="py-24 bg-sage-mist border-t border-hairline/70">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <section className="relative py-24 bg-[#E8F0EB] border-t border-hairline/70">
+        <InteractiveBackdrop
+          imageSrc="/images/bg-cta-emerald-campus.jpg"
+          opacityClass="opacity-[0.24]"
+          strength={30}
+          tintClass="from-[#E8F0EB]/66 via-[#E8F0EB]/44 to-[#E8F0EB]/70"
+        />
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="max-w-3xl space-y-3">
             <h2 className="font-display text-3xl sm:text-5xl font-bold text-ink leading-tight">
               CAP Management, Safety Committees &amp; Complaints Readiness
