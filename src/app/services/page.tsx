@@ -116,7 +116,7 @@ export default function ServicesPage() {
             Core Compliance Services
           </h2>
 
-          <ScrollRevealShell className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <ScrollRevealShell className="grid grid-cols-1 lg:grid-cols-2 auto-rows-fr gap-6">
             {CORE_SERVICES.slice(0, 2).map((item) => (
               <div key={item.id} data-scroll-item>
                 <SpotlightCard innerClassName="p-7 sm:p-9 flex flex-col justify-between gap-7 h-full">
@@ -174,7 +174,7 @@ export default function ServicesPage() {
             </p>
           </div>
 
-          <ScrollRevealShell className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          <ScrollRevealShell className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 auto-rows-fr gap-5">
             {ISO_MATRIX.map((iso) => (
               <div key={iso.code} data-scroll-item>
                 <SpotlightCard innerClassName="p-6 flex flex-col justify-between gap-4 h-full">
@@ -204,7 +204,7 @@ export default function ServicesPage() {
           tintClass="from-[#E8F0EB]/66 via-[#E8F0EB]/44 to-[#E8F0EB]/70"
         />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <ScrollRevealShell className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <ScrollRevealShell className="grid grid-cols-1 lg:grid-cols-3 auto-rows-fr gap-6">
             {[
               {
                 division: "Second-Party Audits",

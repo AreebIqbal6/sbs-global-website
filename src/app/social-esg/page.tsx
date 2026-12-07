@@ -199,11 +199,11 @@ export default function SocialEsgPage() {
                     </p>
                   </div>
                   <div className="lg:col-span-7 lg:border-l lg:border-hairline lg:pl-8">
-                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <ul className="grid grid-cols-1 sm:grid-cols-2 auto-rows-fr gap-3.5">
                       {pillar.deliverables.map((item) => (
                         <li
                           key={item}
-                          className="flex items-start gap-2.5 text-sm text-ink bg-sage-mist/70 border border-hairline/80 rounded-2xl p-4"
+                          className="flex items-start gap-2.5 h-full text-sm text-ink bg-sage-mist/70 border border-hairline/80 rounded-2xl p-4"
                         >
                           <CheckCircle2 size={16} className="text-viridian shrink-0 mt-0.5" />
                           <span className="leading-snug">{item}</span>
@@ -237,11 +237,11 @@ export default function SocialEsgPage() {
                 exporters supplying European, UK, US, and GCC brands.
               </p>
             </div>
-            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 auto-rows-fr gap-3">
               {TEXTILE_VERTICALS.map((sector) => (
                 <div
                   key={sector}
-                  className="flex items-center gap-3 px-5 py-4 rounded-2xl bg-white border border-hairline text-sm font-medium text-ink"
+                  className="flex items-center gap-3 h-full px-5 py-4 rounded-2xl bg-white border border-hairline text-sm font-medium text-ink"
                 >
                   <CheckCircle2 size={16} className="text-pine shrink-0" />
                   <span>{sector}</span>

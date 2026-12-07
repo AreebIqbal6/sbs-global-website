@@ -119,7 +119,7 @@ export default function AboutPage() {
           tintClass="from-[#E8F0EB]/66 via-[#E8F0EB]/44 to-[#E8F0EB]/70"
         />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <ScrollRevealShell className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <ScrollRevealShell className="grid grid-cols-1 md:grid-cols-3 auto-rows-fr gap-6">
             {[
               {
                 tag: "Core Mandate",
@@ -164,7 +164,7 @@ export default function AboutPage() {
             How We Work — Four Clear Steps
           </h2>
 
-          <ScrollRevealShell className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          <ScrollRevealShell className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 auto-rows-fr gap-5">
             {METHODOLOGY.map((item, idx) => (
               <div key={item.title} data-scroll-item>
                 <SpotlightCard innerClassName="p-7 space-y-3 h-full">
@@ -237,7 +237,7 @@ export default function AboutPage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 auto-rows-fr gap-6">
             {SITE_CONFIG.offices.map((office) => (
               <SpotlightCard key={office.id} innerClassName="p-7 sm:p-8 space-y-3 h-full">
                 <div className="flex items-center justify-between">

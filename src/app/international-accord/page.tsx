@@ -183,7 +183,7 @@ export default function InternationalAccordPage() {
             </p>
           </div>
 
-          <ScrollRevealShell className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <ScrollRevealShell className="grid grid-cols-1 md:grid-cols-2 auto-rows-fr gap-6">
             {ACCORD_DATA.engineeringPillars.map((pillar, idx) => {
               const visual = PILLAR_DISCIPLINES[idx];
               return (
@@ -238,7 +238,7 @@ export default function InternationalAccordPage() {
             </h2>
           </div>
 
-          <ScrollRevealShell className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <ScrollRevealShell className="grid grid-cols-1 lg:grid-cols-3 auto-rows-fr gap-6">
             {ACCORD_DATA.workplacePrograms.map((prog, idx) => (
               <div key={prog.code} data-scroll-item>
                 <SpotlightCard innerClassName="p-7 space-y-4 h-full">

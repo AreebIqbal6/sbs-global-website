@@ -76,12 +76,68 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const resendKey = process.env.RESEND_API_KEY;
     const recipient =
       office.toLowerCase().includes("riyadh") || office.toLowerCase().includes("ksa")
         ? "ahmad@sbsglobals.com"
         : "info@sbsglobals.com";
 
+    // 1. Primary: 100% Free Unlimited Google Sheets Database + Auto-Email Webhook (Apps Script)
+    const sheetsWebhookUrl = process.env.GOOGLE_SHEETS_WEBHOOK_URL?.trim();
+    if (sheetsWebhookUrl) {
+      let parsedUrl: URL;
+      try {
+        parsedUrl = new URL(sheetsWebhookUrl);
+      } catch {
+        parsedUrl = new URL("https://invalid.local");
+      }
+
+      const isTrustedGoogleHost =
+        parsedUrl.protocol === "https:" &&
+        (parsedUrl.hostname === "script.google.com" ||
+          parsedUrl.hostname === "script.googleusercontent.com");
+
+      if (isTrustedGoogleHost) {
+        const sheetRes = await fetch(parsedUrl.toString(), {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            secret: process.env.GOOGLE_SHEETS_WEBHOOK_SECRET || "",
+            submittedAt: new Date().toISOString(),
+            recipient,
+            office,
+            standard,
+            name,
+            company,
+            email,
+            phone: phone || "Not provided",
+            message,
+          }),
+          redirect: "follow",
+        });
+
+        if (sheetRes.ok) {
+          let sheetOk = true;
+          try {
+            const ct = sheetRes.headers.get("content-type") || "";
+            if (ct.includes("application/json")) {
+              const data = (await sheetRes.json()) as { ok?: boolean };
+              if (data.ok === false) sheetOk = false;
+            }
+          } catch {
+            // Non-JSON redirect response from Apps Script is treated as delivered on 2xx
+          }
+          if (sheetOk) {
+            return NextResponse.json({
+              ok: true,
+              message: `Your inquiry has been saved and routed directly to our ${office} team. Expect a response within 24 hours.`,
+            });
+          }
+        }
+      }
+    }
+
+    // 2. Secondary: Direct Resend Email Relay (if configured)
+    const resendKey = process.env.RESEND_API_KEY;
     if (resendKey) {
       const fromAddress =
         process.env.CONTACT_FROM_EMAIL || "SBS Globals Desk <onboarding@resend.dev>";
@@ -128,12 +184,12 @@ export async function POST(req: NextRequest) {
       });
     }
 
-    // Without RESEND_API_KEY configured in Vercel env, prompt client mailto fallback with zero silent data loss
+    // 3. Fallback when neither GOOGLE_SHEETS_WEBHOOK_URL nor RESEND_API_KEY is configured yet
     return NextResponse.json(
       {
         ok: false,
         error:
-          "Click below to dispatch your pre-filled brief directly from your email client to our consultancy desk (or set RESEND_API_KEY in Vercel for automatic relay).",
+          "Click below to send your pre-filled inquiry directly from your email app (automatic database & email logging activates once GOOGLE_SHEETS_WEBHOOK_URL is added in Vercel).",
       },
       { status: 202 }
     );

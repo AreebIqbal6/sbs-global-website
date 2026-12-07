@@ -223,13 +223,13 @@ export function AccordHorizontalAccordion() {
       </div>
 
       {/* Mobile Clean Vertical Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:hidden gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 auto-rows-fr lg:hidden gap-5">
         {ACCORD_DATA.engineeringPillars.map((pillar, idx) => {
           const visual = PILLAR_VISUALS[idx];
           return (
             <article
               key={pillar.code}
-              className="rounded-xl bg-white border border-hairline overflow-hidden"
+              className="rounded-xl bg-white border border-hairline overflow-hidden h-full flex flex-col"
             >
               <div className="relative h-48 w-full overflow-hidden">
                 <img

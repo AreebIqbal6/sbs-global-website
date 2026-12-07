@@ -35,7 +35,7 @@ export function SpotlightCard({
   return (
     <div
       onMouseMove={onMove}
-      className={`bezel-shell group relative transition-[border-color,box-shadow] duration-300 ${className}`}
+      className={`bezel-shell group relative h-full w-full transition-[border-color,box-shadow] duration-300 ${className}`}
       {...props}
     >
       <div

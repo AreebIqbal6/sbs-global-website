@@ -581,10 +581,10 @@ export function ContactForm() {
           <button
             type="submit"
             disabled={status === "submitting"}
-            className="btn-pill inline-flex items-center justify-center gap-2.5 bg-pine hover:bg-pine-hover disabled:opacity-60 text-white text-sm font-semibold px-7 py-3.5 rounded-md cursor-pointer"
+            className="btn-pill inline-flex items-center justify-center gap-2.5 bg-pine hover:bg-pine-hover disabled:opacity-60 text-white text-sm font-semibold px-8 py-3.5 rounded-md cursor-pointer whitespace-nowrap shrink-0"
           >
             <Send size={15} />
-            <span>{status === "submitting" ? "Submitting..." : activeMeta.submitLabel}</span>
+            <span>{status === "submitting" ? "Submitting..." : "Submit"}</span>
           </button>
         </div>
       </form>

@@ -272,7 +272,7 @@ export function LiquidGlassHero() {
             href={card.href}
             data-liquid-glass="true"
             data-config={CARD_FROSTED_CONFIG}
-            className="sbs-liquid-shell group lg:col-span-2 relative z-[3] p-6 sm:p-7 no-underline rounded-[24px] block"
+            className="sbs-liquid-shell group lg:col-span-2 self-stretch h-full relative z-[3] p-6 sm:p-7 no-underline rounded-[24px] flex flex-col justify-between"
           >
             <div className="relative z-[2] space-y-2.5 text-white [text-shadow:0_1px_10px_rgba(0,0,0,0.75)]">
               <div className="flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.16em] text-emerald-200/90">

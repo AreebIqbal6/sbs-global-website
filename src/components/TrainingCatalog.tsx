@@ -46,7 +46,7 @@ export function TrainingCatalog() {
         })}
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 auto-rows-fr gap-6">
         {filtered.map((course) => (
           <SpotlightCard
             key={course.code}
