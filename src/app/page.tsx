@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   description:
     "Independent technical consultancy in Pakistan and Saudi Arabia delivering International Accord & Pakistan Accord compliance, Social Compliance & GRI ESG readiness, ISO management systems, and industrial training.",
   alternates: {
-    canonical: "https://sbsglobals.vercel.app/",
+    canonical: "https://sbsglobals.com/",
   },
 };
 

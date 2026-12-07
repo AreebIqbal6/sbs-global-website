@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   description:
     "Contact SBS Globals in Faisalabad, Pakistan or Riyadh, Saudi Arabia for International Accord consultancy, Social/ESG readiness, ISO management systems, and industrial training.",
   alternates: {
-    canonical: "https://sbsglobals.vercel.app/contact/",
+    canonical: "https://sbsglobals.com/contact/",
   },
 };
 

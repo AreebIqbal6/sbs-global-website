@@ -6,9 +6,9 @@ import { InteractiveBackdrop } from "@/components/InteractiveBackdrop";
 export const metadata: Metadata = {
   title: "Terms of Service & Consultancy Independence",
   description:
-    "Terms governing use of sbsglobals.vercel.app and formal notice regarding SBS Globals' independent consultancy relationship to International Accord and ISO certification bodies.",
+    "Terms governing use of sbsglobals.com and formal notice regarding SBS Globals' independent consultancy relationship to International Accord and ISO certification bodies.",
   alternates: {
-    canonical: "https://sbsglobals.vercel.app/terms/",
+    canonical: "https://sbsglobals.com/terms/",
   },
 };
 
@@ -35,7 +35,7 @@ export default function TermsPage() {
             Terms of Service &amp; Independence Notice
           </h1>
           <p className="text-xs text-ink-muted">
-            Effective Date: December 2026 · SBS Globals (sbsglobals.vercel.app)
+            Effective Date: December 2026 · SBS Globals (sbsglobals.com)
           </p>
         </div>
 
@@ -47,7 +47,7 @@ export default function TermsPage() {
             <p>
               SBS Globals is an independent management systems consultancy, technical safety
               advisory, training, and second-party monitoring firm. Content published on{" "}
-              <strong className="text-ink">sbsglobals.vercel.app</strong> is provided for corporate
+              <strong className="text-ink">sbsglobals.com</strong> is provided for corporate
               informational purposes and does not constitute legal representation or statutory
               certification.
             </p>

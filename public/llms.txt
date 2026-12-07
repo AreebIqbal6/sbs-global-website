@@ -3,11 +3,11 @@
 > Independent management systems consultancy, compliance advisory, training, and supply-chain monitoring firm operating from Faisalabad, Pakistan and Riyadh, Saudi Arabia.
 
 ## Flagship Consultancy Practices
-- [International Accord & Pakistan Accord Consultancy](https://sbsglobals.vercel.app/international-accord/): Pre-inspection readiness, fire/electrical/structural/boiler engineering gap assessments, Corrective Action Plan (CAP) remediation support, Safety Committee 8-module training preparation, All Employee Meetings facilitation, and Worker Complaints Mechanism readiness.
-- [Social Compliance, HRDD & ESG Advisory](https://sbsglobals.vercel.app/social-esg/): Independent consultancy and pre-audit readiness spanning five core domains — Human Rights Due Diligence (HRDD), Sustainability & GRI ESG Solutions, Fire/Electrical & Building Safety (FEBS), Training & Remediation, and Ethical Product Development & Sourcing (APSCA audit readiness).
+- [International Accord & Pakistan Accord Consultancy](https://sbsglobals.com/international-accord/): Pre-inspection readiness, fire/electrical/structural/boiler engineering gap assessments, Corrective Action Plan (CAP) remediation support, Safety Committee 8-module training preparation, All Employee Meetings facilitation, and Worker Complaints Mechanism readiness.
+- [Social Compliance, HRDD & ESG Advisory](https://sbsglobals.com/social-esg/): Independent consultancy and pre-audit readiness spanning five core domains — Human Rights Due Diligence (HRDD), Sustainability & GRI ESG Solutions, Fire/Electrical & Building Safety (FEBS), Training & Remediation, and Ethical Product Development & Sourcing (APSCA audit readiness).
 
 ## Core Divisions
-- [Services & ISO Management Systems](https://sbsglobals.vercel.app/services/): Advisory, monitoring, auditing, and ISO facilitation (ISO 9001, ISO 14001, ISO 45001, ISO 50001, ISO 27001, ISO 22301, ISO 13485, ISO 22000 / GFSI, FSC).
-- [Training & Capacity Building](https://sbsglobals.vercel.app/training/): Lead Auditor, Internal Auditor, EHS, Fire & Electrical Safety, GRI Sustainability, and dialogue-based workplace safety programs.
-- [About SBS Globals](https://sbsglobals.vercel.app/about/): Regional presence in Pakistan & KSA, impartiality charter, and methodology.
-- [Contact](https://sbsglobals.vercel.app/contact/): Head Office in Faisalabad, Pakistan and Regional Office in Riyadh, KSA (`info@sbsglobals.com`).
+- [Services & ISO Management Systems](https://sbsglobals.com/services/): Advisory, monitoring, auditing, and ISO facilitation (ISO 9001, ISO 14001, ISO 45001, ISO 50001, ISO 27001, ISO 22301, ISO 13485, ISO 22000 / GFSI, FSC).
+- [Training & Capacity Building](https://sbsglobals.com/training/): Lead Auditor, Internal Auditor, EHS, Fire & Electrical Safety, GRI Sustainability, and dialogue-based workplace safety programs.
+- [About SBS Globals](https://sbsglobals.com/about/): Regional presence in Pakistan & KSA, impartiality charter, and methodology.
+- [Contact](https://sbsglobals.com/contact/): Head Office in Faisalabad, Pakistan and Regional Office in Riyadh, KSA (`info@sbsglobals.com`).

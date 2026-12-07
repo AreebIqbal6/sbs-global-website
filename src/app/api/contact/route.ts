@@ -153,7 +153,7 @@ export async function POST(req: NextRequest) {
           reply_to: email,
           subject: `[SBS Globals Inquiry] ${company} — ${name}`,
           text: [
-            "New Consultancy Inquiry via sbsglobals.vercel.app",
+            "New Consultancy Inquiry via sbsglobals.com",
             `Scope: ${standard}`,
             `Preferred Desk: ${office}`,
             `Name: ${name}`,

@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   description:
     "SBS Globals Training & Capacity Building programs covering International Accord Safety Committees, HRDD & GRI ESG, Fire/Electrical/Boiler Safety, ISO Lead & Internal Auditor courses, and dialogue-based action learning.",
   alternates: {
-    canonical: "https://sbsglobals.vercel.app/training/",
+    canonical: "https://sbsglobals.com/training/",
   },
 };
 

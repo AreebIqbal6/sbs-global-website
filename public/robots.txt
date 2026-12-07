@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sbsglobals.vercel.app/sitemap.xml
+Sitemap: https://sbsglobals.com/sitemap.xml

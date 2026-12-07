@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   description:
     "SBS Globals provides independent social compliance, Human Rights Due Diligence (HRDD), GRI Sustainability, Fire Electrical & Building Safety (FEBS), Training & Remediation, and Ethical Sourcing advisory.",
   alternates: {
-    canonical: "https://sbsglobals.vercel.app/social-esg/",
+    canonical: "https://sbsglobals.com/social-esg/",
   },
 };
 
@@ -20,12 +20,12 @@ const breadcrumbSchema = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: "https://sbsglobals.vercel.app/" },
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://sbsglobals.com/" },
     {
       "@type": "ListItem",
       position: 2,
       name: "Social Compliance & ESG Advisory",
-      item: "https://sbsglobals.vercel.app/social-esg/",
+      item: "https://sbsglobals.com/social-esg/",
     },
   ],
 };

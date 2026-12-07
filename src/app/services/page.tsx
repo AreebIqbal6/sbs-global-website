@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   description:
     "Explore SBS Globals' full consultancy portfolio: International Accord, Social Compliance & GRI ESG advisory, ISO 9001/14001/45001/50001/27001/22301/13485/22000 systems, supply-chain auditing, and EHS advisory.",
   alternates: {
-    canonical: "https://sbsglobals.vercel.app/services/",
+    canonical: "https://sbsglobals.com/services/",
   },
 };
 

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   description:
     "SBS Globals delivers independent International Accord and Pakistan Accord consultancy services covering fire, electrical, structural, and boiler safety readiness, CAP remediation, Safety Committee training, and Worker Complaints Mechanism setup.",
   alternates: {
-    canonical: "https://sbsglobals.vercel.app/international-accord/",
+    canonical: "https://sbsglobals.com/international-accord/",
   },
 };
 
@@ -20,12 +20,12 @@ const breadcrumbSchema = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: "https://sbsglobals.vercel.app/" },
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://sbsglobals.com/" },
     {
       "@type": "ListItem",
       position: 2,
       name: "International Accord Consultancy",
-      item: "https://sbsglobals.vercel.app/international-accord/",
+      item: "https://sbsglobals.com/international-accord/",
     },
   ],
 };

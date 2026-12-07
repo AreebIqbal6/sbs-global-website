@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   description:
     "Learn about SBS Globals — an independent management systems consultancy, training, and supply-chain monitoring firm operating from Faisalabad, Pakistan and Riyadh, Saudi Arabia.",
   alternates: {
-    canonical: "https://sbsglobals.vercel.app/about/",
+    canonical: "https://sbsglobals.com/about/",
   },
 };
 

@@ -39,7 +39,7 @@ export interface ScopeProfile {
 export const SITE_CONFIG = {
   name: "SBS Globals",
   legalName: "SBS Globals Management Systems & Compliance Advisory",
-  domain: process.env.NEXT_PUBLIC_SITE_URL || "https://sbsglobals.vercel.app",
+  domain: process.env.NEXT_PUBLIC_SITE_URL || "https://sbsglobals.com",
   tagline: "Management Systems, International Accord & Social/ESG Compliance Consultancy",
   description:
     "Independent technical consultancy, compliance advisory, capacity building, and supply-chain monitoring firm helping industrial facilities across Pakistan and Saudi Arabia meet International Accord, HRDD/ESG, and ISO management system standards.",
