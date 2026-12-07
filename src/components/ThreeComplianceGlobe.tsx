@@ -129,10 +129,10 @@ const STAR_VERTEX = `
 
   void main() {
     vColor = aColor;
-    float twinkle = 0.84 + 0.16 * sin(uTime * 1.4 + aPhase);
+    float twinkle = 0.78 + 0.22 * sin(uTime * 1.6 + aPhase);
     vAlpha = twinkle;
     vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
-    gl_PointSize = aSize * uPixelRatio * (34.0 / max(10.0, -mvPosition.z));
+    gl_PointSize = max(1.9 * uPixelRatio, aSize * uPixelRatio * (78.0 / max(8.0, -mvPosition.z)));
     gl_Position = projectionMatrix * mvPosition;
   }
 `;
@@ -145,9 +145,9 @@ const STAR_FRAGMENT = `
     vec2 uv = gl_PointCoord - vec2(0.5);
     float dist = length(uv);
     if (dist > 0.5) discard;
-    float core = exp(-dist * dist * 26.0);
-    float halo = exp(-dist * dist * 7.5) * 0.45;
-    float alpha = (core + halo) * vAlpha;
+    float core = exp(-dist * dist * 14.0);
+    float halo = exp(-dist * dist * 4.5) * 0.55;
+    float alpha = clamp((core + halo) * vAlpha, 0.0, 1.0);
     gl_FragColor = vec4(vColor, alpha);
   }
 `;
@@ -229,7 +229,7 @@ export function ThreeComplianceGlobe() {
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(35, width / height, 0.1, 140);
-    camera.position.set(0, 0, 7.8);
+    camera.position.set(0, 0, 9.25);
 
     // Balanced orbital sunlight & deep-space terminator illumination
     const ambientLight = new THREE.AmbientLight(0xdce8f4, 0.68);
@@ -271,7 +271,7 @@ export function ThreeComplianceGlobe() {
 
     for (let i = 0; i < STAR_COUNT; i++) {
       const inMilkyWay = i < STAR_COUNT * 0.38;
-      const radius = 24 + rand() * 26;
+      const radius = 15 + rand() * 18;
       const theta = rand() * Math.PI * 2;
       let phi: number;
       if (inMilkyWay) {
@@ -294,19 +294,19 @@ export function ThreeComplianceGlobe() {
       starPositions[i * 3 + 1] = sy;
       starPositions[i * 3 + 2] = sz;
 
-      // Astronomical magnitude distribution: mostly crisp pinpoint stars + scattered bright stars
+      // Astronomical magnitude distribution: crisp pinpoint background + clearly visible medium & bright stars
       const magRoll = rand();
       starSizes[i] =
-        magRoll > 0.985
-          ? 4.6 + rand() * 2.2
-          : magRoll > 0.91
-            ? 2.5 + rand() * 1.4
-            : 1.0 + rand() * 1.3;
+        magRoll > 0.97
+          ? 2.8 + rand() * 1.6
+          : magRoll > 0.84
+            ? 1.6 + rand() * 0.9
+            : 0.75 + rand() * 0.7;
 
       starPhases[i] = rand() * Math.PI * 2;
 
       const c = spectralPalette[Math.floor(rand() * spectralPalette.length)];
-      const dim = inMilkyWay ? 0.65 + rand() * 0.35 : 0.72 + rand() * 0.28;
+      const dim = inMilkyWay ? 0.78 + rand() * 0.22 : 0.82 + rand() * 0.18;
       starColors[i * 3] = c.r * dim;
       starColors[i * 3 + 1] = c.g * dim;
       starColors[i * 3 + 2] = c.b * dim;
@@ -376,7 +376,7 @@ export function ThreeComplianceGlobe() {
     scene.add(sunSprite);
 
     const globeGroup = new THREE.Group();
-    globeGroup.position.set(0, 0.14, 0);
+    globeGroup.position.set(0, 0.18, 0);
     globeGroup.rotation.x = targetRotRef.current.rotX;
     globeGroup.rotation.y = targetRotRef.current.rotY;
     scene.add(globeGroup);
