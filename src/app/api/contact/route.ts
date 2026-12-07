@@ -81,7 +81,59 @@ export async function POST(req: NextRequest) {
         ? "ahmad@sbsglobals.com"
         : "info@sbsglobals.com";
 
-    // 1. Primary: 100% Free Unlimited Google Sheets Database + Auto-Email Webhook (Apps Script)
+    // 0. Primary: SBS Globals hosting server MySQL (sbsglobalscz_inquiries) + SMTP relay
+    const formsWebhookUrl = process.env.FORMS_WEBHOOK_URL?.trim();
+    if (formsWebhookUrl) {
+      let parsedFormsUrl: URL | null = null;
+      try {
+        parsedFormsUrl = new URL(formsWebhookUrl);
+      } catch {
+        parsedFormsUrl = null;
+      }
+
+      const isTrustedFormsHost =
+        parsedFormsUrl !== null &&
+        parsedFormsUrl.protocol === "https:" &&
+        parsedFormsUrl.hostname === "forms.sbsglobals.com";
+
+      if (isTrustedFormsHost && parsedFormsUrl) {
+        try {
+          const formsRes = await fetch(parsedFormsUrl.toString(), {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "X-SBS-Secret": process.env.FORMS_WEBHOOK_SECRET || "",
+            },
+            body: JSON.stringify({
+              office,
+              recipient,
+              standard,
+              name,
+              company,
+              email,
+              phone: phone || "Not provided",
+              message,
+              clientIp: ip,
+            }),
+            signal: AbortSignal.timeout(10_000),
+          });
+
+          if (formsRes.ok) {
+            const data = (await formsRes.json()) as { ok?: boolean };
+            if (data.ok === true) {
+              return NextResponse.json({
+                ok: true,
+                message: `Your inquiry has been saved and sent directly to our ${office} desk. Expect a response within 24 hours.`,
+              });
+            }
+          }
+        } catch (err) {
+          console.error("Primary SBS server intake error:", err);
+        }
+      }
+    }
+
+    // 1. Secondary: 100% Free Unlimited Google Sheets Database + Auto-Email Webhook (Apps Script)
     const sheetsWebhookUrl = process.env.GOOGLE_SHEETS_WEBHOOK_URL?.trim();
     if (sheetsWebhookUrl) {
       let parsedUrl: URL;
