@@ -112,10 +112,72 @@ const ATMOSPHERE_VERTEX = `
 const ATMOSPHERE_FRAGMENT = `
   varying vec3 vNormal;
   void main() {
-    float intensity = pow(0.66 - dot(vNormal, vec3(0.0, 0.0, 1.0)), 3.2);
-    gl_FragColor = vec4(0.36, 0.72, 0.92, 1.0) * intensity * 0.85;
+    float rim = max(0.0, 0.72 - dot(vNormal, vec3(0.0, 0.0, 1.0)));
+    float intensity = pow(rim, 3.0);
+    gl_FragColor = vec4(0.32, 0.68, 0.98, 1.0) * intensity * 1.15;
   }
 `;
+
+const STAR_VERTEX = `
+  attribute float aSize;
+  attribute float aPhase;
+  attribute vec3 aColor;
+  uniform float uTime;
+  uniform float uPixelRatio;
+  varying vec3 vColor;
+  varying float vAlpha;
+
+  void main() {
+    vColor = aColor;
+    float twinkle = 0.84 + 0.16 * sin(uTime * 1.4 + aPhase);
+    vAlpha = twinkle;
+    vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+    gl_PointSize = aSize * uPixelRatio * (34.0 / max(10.0, -mvPosition.z));
+    gl_Position = projectionMatrix * mvPosition;
+  }
+`;
+
+const STAR_FRAGMENT = `
+  varying vec3 vColor;
+  varying float vAlpha;
+
+  void main() {
+    vec2 uv = gl_PointCoord - vec2(0.5);
+    float dist = length(uv);
+    if (dist > 0.5) discard;
+    float core = exp(-dist * dist * 26.0);
+    float halo = exp(-dist * dist * 7.5) * 0.45;
+    float alpha = (core + halo) * vAlpha;
+    gl_FragColor = vec4(vColor, alpha);
+  }
+`;
+
+function createRadialGlowTexture(innerRgba: string, midRgba: string): THREE.CanvasTexture {
+  const size = 256;
+  const c = document.createElement("canvas");
+  c.width = size;
+  c.height = size;
+  const ctx = c.getContext("2d");
+  if (ctx) {
+    const grad = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+    grad.addColorStop(0, innerRgba);
+    grad.addColorStop(0.38, midRgba);
+    grad.addColorStop(1, "rgba(0, 0, 0, 0)");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, size, size);
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function seededRandom(seed: number) {
+  let s = seed >>> 0;
+  return () => {
+    s = (s * 1664525 + 1013904223) >>> 0;
+    return s / 4294967296;
+  };
+}
 
 /**
  * Photorealistic Three.js NASA Blue Marble 3D Earth Globe with topographic relief,
@@ -154,36 +216,167 @@ export function ThreeComplianceGlobe() {
       return;
     }
 
-    const width = host.clientWidth || 540;
-    const height = host.clientHeight || 440;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    const width = host.clientWidth || 580;
+    const height = host.clientHeight || 580;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    renderer.setPixelRatio(dpr);
     renderer.setSize(width, height);
     renderer.setClearColor(0x000000, 0);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.08;
+    renderer.toneMappingExposure = 1.1;
     host.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 100);
-    camera.position.set(0, 0, 6.2);
+    const camera = new THREE.PerspectiveCamera(35, width / height, 0.1, 140);
+    camera.position.set(0, 0, 7.8);
 
-    // Balanced orbital sunlight & sky hemisphere illumination
-    const ambientLight = new THREE.AmbientLight(0xdce8f2, 0.78);
+    // Balanced orbital sunlight & deep-space terminator illumination
+    const ambientLight = new THREE.AmbientLight(0xdce8f4, 0.68);
     scene.add(ambientLight);
 
-    const hemiLight = new THREE.HemisphereLight(0xf3f9ff, 0x162b22, 0.55);
+    const hemiLight = new THREE.HemisphereLight(0xf3f9ff, 0x0b1520, 0.48);
     scene.add(hemiLight);
 
-    const sunLight = new THREE.DirectionalLight(0xfff9f0, 2.2);
-    sunLight.position.set(6, 4.5, 8);
+    const sunLight = new THREE.DirectionalLight(0xfff9ee, 2.35);
+    sunLight.position.set(6.5, 4.2, 7.5);
     scene.add(sunLight);
 
-    const rimLight = new THREE.DirectionalLight(0x6ec5e9, 0.65);
-    rimLight.position.set(-7, -2, -5);
+    const rimLight = new THREE.DirectionalLight(0x5bb8f5, 0.75);
+    rimLight.position.set(-7, -2.5, -5);
     scene.add(rimLight);
 
+    // Deep-Space Celestial Environment: 2,400 multi-magnitude stars + inclined Milky Way dust band
+    const spaceGroup = new THREE.Group();
+    scene.add(spaceGroup);
+
+    const rand = seededRandom(20261207);
+    const STAR_COUNT = 2400;
+    const starPositions = new Float32Array(STAR_COUNT * 3);
+    const starSizes = new Float32Array(STAR_COUNT);
+    const starPhases = new Float32Array(STAR_COUNT);
+    const starColors = new Float32Array(STAR_COUNT * 3);
+
+    const spectralPalette = [
+      new THREE.Color(0xc4ddff), // O/B blue-white
+      new THREE.Color(0xf4f8ff), // A/F pure white
+      new THREE.Color(0xffffff), // Bright white
+      new THREE.Color(0xfff3d6), // G solar warm white
+      new THREE.Color(0xffd7a8), // K subtle warm amber
+    ];
+
+    const milkyTilt = 0.64; // ~37 deg inclined galactic plane
+    const cosTilt = Math.cos(milkyTilt);
+    const sinTilt = Math.sin(milkyTilt);
+
+    for (let i = 0; i < STAR_COUNT; i++) {
+      const inMilkyWay = i < STAR_COUNT * 0.38;
+      const radius = 24 + rand() * 26;
+      const theta = rand() * Math.PI * 2;
+      let phi: number;
+      if (inMilkyWay) {
+        // Concentrate softly near galactic equator with Gaussian-like spread
+        const spread = (rand() + rand() + rand() - 1.5) * 0.24;
+        phi = Math.PI / 2 + spread;
+      } else {
+        phi = Math.acos(2 * rand() - 1);
+      }
+
+      const sx = radius * Math.sin(phi) * Math.cos(theta);
+      const syRaw = radius * Math.cos(phi);
+      const szRaw = radius * Math.sin(phi) * Math.sin(theta);
+
+      // Tilt galactic plane naturally across the backdrop
+      const sy = syRaw * cosTilt - szRaw * sinTilt;
+      const sz = syRaw * sinTilt + szRaw * cosTilt;
+
+      starPositions[i * 3] = sx;
+      starPositions[i * 3 + 1] = sy;
+      starPositions[i * 3 + 2] = sz;
+
+      // Astronomical magnitude distribution: mostly crisp pinpoint stars + scattered bright stars
+      const magRoll = rand();
+      starSizes[i] =
+        magRoll > 0.985
+          ? 4.6 + rand() * 2.2
+          : magRoll > 0.91
+            ? 2.5 + rand() * 1.4
+            : 1.0 + rand() * 1.3;
+
+      starPhases[i] = rand() * Math.PI * 2;
+
+      const c = spectralPalette[Math.floor(rand() * spectralPalette.length)];
+      const dim = inMilkyWay ? 0.65 + rand() * 0.35 : 0.72 + rand() * 0.28;
+      starColors[i * 3] = c.r * dim;
+      starColors[i * 3 + 1] = c.g * dim;
+      starColors[i * 3 + 2] = c.b * dim;
+    }
+
+    const starGeo = new THREE.BufferGeometry();
+    starGeo.setAttribute("position", new THREE.BufferAttribute(starPositions, 3));
+    starGeo.setAttribute("aSize", new THREE.BufferAttribute(starSizes, 1));
+    starGeo.setAttribute("aPhase", new THREE.BufferAttribute(starPhases, 1));
+    starGeo.setAttribute("aColor", new THREE.BufferAttribute(starColors, 3));
+
+    const starMat = new THREE.ShaderMaterial({
+      vertexShader: STAR_VERTEX,
+      fragmentShader: STAR_FRAGMENT,
+      uniforms: {
+        uTime: { value: 0 },
+        uPixelRatio: { value: dpr },
+      },
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+    });
+    const starPoints = new THREE.Points(starGeo, starMat);
+    spaceGroup.add(starPoints);
+
+    // Faint Milky Way galactic nebula wisps & distant solar horizon corona
+    const nebulaTex = createRadialGlowTexture(
+      "rgba(120, 170, 230, 0.14)",
+      "rgba(52, 96, 148, 0.06)"
+    );
+    const sunTex = createRadialGlowTexture(
+      "rgba(255, 248, 224, 0.55)",
+      "rgba(130, 195, 255, 0.14)"
+    );
+
+    const nebulaSprites: THREE.Sprite[] = [];
+    const nebulaConfigs = [
+      { pos: [-8.5, 5.2, -26], scale: [26, 12, 1] },
+      { pos: [6.8, -4.6, -28], scale: [24, 11, 1] },
+      { pos: [0.5, 1.4, -30], scale: [30, 14, 1] },
+    ];
+    const nebulaMat = new THREE.SpriteMaterial({
+      map: nebulaTex,
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      opacity: 0.75,
+    });
+    nebulaConfigs.forEach(({ pos, scale }) => {
+      const sp = new THREE.Sprite(nebulaMat);
+      sp.position.set(pos[0], pos[1], pos[2]);
+      sp.scale.set(scale[0], scale[1], scale[2]);
+      spaceGroup.add(sp);
+      nebulaSprites.push(sp);
+    });
+
+    const sunMat = new THREE.SpriteMaterial({
+      map: sunTex,
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      opacity: 0.85,
+    });
+    const sunSprite = new THREE.Sprite(sunMat);
+    sunSprite.position.set(7.6, 5.4, -18);
+    sunSprite.scale.set(11, 11, 1);
+    scene.add(sunSprite);
+
     const globeGroup = new THREE.Group();
+    globeGroup.position.set(0, 0.14, 0);
     globeGroup.rotation.x = targetRotRef.current.rotX;
     globeGroup.rotation.y = targetRotRef.current.rotY;
     scene.add(globeGroup);
@@ -206,13 +399,13 @@ export function ThreeComplianceGlobe() {
       bumpScale: 0.045,
       specularMap,
       specular: new THREE.Color(0x3a647a),
-      shininess: 20,
+      shininess: 22,
     });
     const earthMesh = new THREE.Mesh(earthGeo, earthMat);
     globeGroup.add(earthMesh);
 
-    // 2. Subtle Atmospheric Rim Halo (Fresnel BackSide GLSL shader)
-    const atmosGeo = new THREE.SphereGeometry(RADIUS * 1.075, 48, 48);
+    // 2. Rayleigh Atmospheric Rim Halo (Fresnel BackSide GLSL shader aligned with globe center)
+    const atmosGeo = new THREE.SphereGeometry(RADIUS * 1.09, 48, 48);
     const atmosMat = new THREE.ShaderMaterial({
       vertexShader: ATMOSPHERE_VERTEX,
       fragmentShader: ATMOSPHERE_FRAGMENT,
@@ -222,6 +415,7 @@ export function ThreeComplianceGlobe() {
       depthWrite: false,
     });
     const atmosMesh = new THREE.Mesh(atmosGeo, atmosMat);
+    atmosMesh.position.copy(globeGroup.position);
     scene.add(atmosMesh);
 
     // 3. Precise Geographic Corridor Pins + Subtle Grounded Stems
@@ -230,6 +424,12 @@ export function ThreeComplianceGlobe() {
     const pinGeo = new THREE.SphereGeometry(0.044, 18, 18);
 
     const disposables: Array<{ dispose: () => void }> = [
+      starGeo,
+      starMat,
+      nebulaTex,
+      nebulaMat,
+      sunTex,
+      sunMat,
       colorMap,
       bumpMap,
       specularMap,
@@ -339,8 +539,12 @@ export function ThreeComplianceGlobe() {
     resizeObserver.observe(host);
 
     let rafId = 0;
+    const startTime = performance.now();
 
     const renderFrame = () => {
+      const elapsed = (performance.now() - startTime) * 0.001;
+      starMat.uniforms.uTime.value = elapsed;
+
       if (!isDragging) {
         if (isManualRef.current) {
           globeGroup.rotation.y += velY + 0.0009;
@@ -356,6 +560,10 @@ export function ThreeComplianceGlobe() {
           globeGroup.rotation.x += (target.rotX - globeGroup.rotation.x) * 0.055;
         }
       }
+
+      // Authentic 3D orbital starfield parallax tracking globe orientation + slow sidereal drift
+      spaceGroup.rotation.y = globeGroup.rotation.y * 0.16 + elapsed * 0.004;
+      spaceGroup.rotation.x = globeGroup.rotation.x * 0.14;
 
       pinMeshes.forEach((mesh, hubId) => {
         const isActive = hubId === activeHubRef.current;
@@ -397,21 +605,27 @@ export function ThreeComplianceGlobe() {
   return (
     <div className="rounded-xl bg-[#071A12] text-white border border-emerald-950 overflow-hidden">
       <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch lg:h-[580px]">
-        {/* Left: Real NASA Blue Marble 3D Earth (Strictly locked dimensions — zero resize across hubs) */}
-        <div className="lg:col-span-6 relative h-[480px] sm:h-[530px] lg:h-[580px] flex flex-col justify-between p-6 sm:p-8 border-b lg:border-b-0 lg:border-r border-white/10 bg-[#05120D]">
-          <div className="relative z-10 flex items-center justify-between gap-3 text-xs shrink-0">
-            <span className="font-mono uppercase tracking-[0.14em] text-emerald-300/90">
-              Global Export Corridors
-            </span>
-            <span className="font-mono text-white/55">Drag globe to inspect</span>
-          </div>
-
+        {/* Left: Real NASA Blue Marble 3D Earth in Deep Space (Strictly locked dimensions — zero resize across hubs) */}
+        <div
+          className="lg:col-span-6 relative h-[480px] sm:h-[530px] lg:h-[580px] flex flex-col justify-between p-6 sm:p-8 border-b lg:border-b-0 lg:border-r border-white/10 overflow-hidden"
+          style={{
+            background:
+              "radial-gradient(ellipse at 72% 20%, #0b1628 0%, #050a14 48%, #020409 100%)",
+          }}
+        >
+          {/* Full-bleed 3D Deep Space & Earth WebGL Canvas */}
           <div
             ref={canvasHostRef}
             data-three-globe="true"
-            aria-label="Interactive 3D Earth showing SBS Globals offices and export compliance corridors"
-            className="relative z-10 w-full h-[310px] sm:h-[350px] lg:h-[380px] shrink-0 cursor-grab active:cursor-grabbing touch-pan-y"
+            aria-label="Interactive 3D Earth in space showing SBS Globals offices and export compliance corridors"
+            className="absolute inset-0 w-full h-full z-0 cursor-grab active:cursor-grabbing touch-pan-y"
           />
+
+          <div className="relative z-10 flex items-center justify-between gap-3 text-xs shrink-0 pointer-events-none">
+            <span className="font-mono uppercase tracking-[0.14em] text-emerald-300/90">
+              Global Export Corridors
+            </span>
+          </div>
 
           {/* Clean Architectural Corridor Selector (No Pill Overload) */}
           <div className="relative z-10 grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2">
@@ -426,7 +640,7 @@ export function ThreeComplianceGlobe() {
                   className={`px-3 py-2.5 rounded-md text-xs font-medium cursor-pointer border transition-colors text-center ${
                     selected
                       ? "bg-white text-[#071A12] border-white font-semibold"
-                      : "bg-white/[0.04] text-emerald-100/85 border-white/15 hover:bg-white/10"
+                      : "bg-[#040914]/75 text-emerald-100/90 border-white/20 hover:bg-[#0b1628]/90"
                   }`}
                 >
                   {hub.label}
