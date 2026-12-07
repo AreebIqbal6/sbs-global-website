@@ -61,7 +61,7 @@ const CORRIDOR_HUBS: CorridorHub[] = [
     contact: "info@sbsglobals.com",
     standards: ["International Accord", "HRDD / EU CSDDD", "GRI Sustainability"],
     summary:
-      "Bridging South Asian factory CAP remediation, structural DEAs, and HRDD compliance directly with European retail and International Accord signatory benchmarks.",
+      "Helping textile and garment exporters meet European buyer requirements under the International Accord, HRDD, and GRI sustainability standards.",
   },
   {
     id: "karachi",
@@ -623,7 +623,7 @@ export function ThreeComplianceGlobe() {
 
           <div className="relative z-10 flex items-center justify-between gap-3 text-xs shrink-0 pointer-events-none">
             <span className="font-mono uppercase tracking-[0.14em] text-emerald-300/90">
-              Global Export Corridors
+              Active Offices &amp; Export Markets
             </span>
           </div>
 
@@ -702,7 +702,7 @@ export function ThreeComplianceGlobe() {
                   <AnimatedMetric value={24} suffix="h" />
                 </p>
                 <p className="text-[11px] sm:text-xs text-white/65 mt-1">
-                  Proposal Response SLA
+                  Response Time
                 </p>
               </div>
             </div>
@@ -712,14 +712,14 @@ export function ThreeComplianceGlobe() {
                 href={`/contact/?mode=advisory&office=${encodeURIComponent(activeHub.id)}`}
                 className="inline-flex items-center gap-2.5 px-6 py-3 rounded-md bg-white hover:bg-emerald-50 text-[#071A12] text-xs sm:text-sm font-semibold transition-colors"
               >
-                <span>Engage {activeHub.city} desk</span>
+                <span>Contact {activeHub.city} office</span>
                 <ArrowUpRight size={15} />
               </Link>
               <Link
                 href="/services/#monitoring-auditing"
                 className="text-xs sm:text-sm font-medium text-emerald-200 hover:text-white underline underline-offset-4"
               >
-                Supply-chain monitoring division
+                View supplier auditing services
               </Link>
             </div>
           </div>

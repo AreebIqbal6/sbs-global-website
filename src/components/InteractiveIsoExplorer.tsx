@@ -35,8 +35,8 @@ export function InteractiveIsoExplorer({ variant = "light" }: InteractiveIsoExpl
               frosted ? "text-white/90 [text-shadow:0_1px_8px_rgba(0,0,0,0.65)]" : "text-ink-muted"
             }`}
           >
-            Select any standard below to inspect SBS Globals&apos; implementation scope, target
-            sectors, and certification readiness pathway.
+            Select an ISO standard below to see what is covered, which industries use it, and how we
+            prepare your team for certification.
           </p>
         </div>
 
@@ -125,7 +125,7 @@ export function InteractiveIsoExplorer({ variant = "light" }: InteractiveIsoExpl
               : "text-xs font-semibold underline underline-offset-4 text-viridian hover:text-pine"
           }
         >
-          Scope {current.code} implementation
+          Request {current.code} quote
         </Link>
         <Link
           href="/services/"
@@ -135,7 +135,7 @@ export function InteractiveIsoExplorer({ variant = "light" }: InteractiveIsoExpl
               : "text-pine"
           }`}
         >
-          <span>Explore all standards</span>
+          <span>View all ISO standards</span>
           <ArrowUpRight size={15} />
         </Link>
       </div>

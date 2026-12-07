@@ -46,20 +46,20 @@ export default function ServicesPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-7 space-y-6">
               <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.85rem] font-bold text-ink leading-[1.04]">
-                Management systems &amp; compliance{" "}
-                <span className="text-pine">built to pass scrutiny.</span>
+                ISO Management Systems &amp;{" "}
+                <span className="text-pine">Compliance Services.</span>
               </h1>
               <p className="text-base sm:text-lg text-ink-muted max-w-2xl leading-relaxed">
-                Structured across four operational divisions, SBS Globals aligns factory operations,
-                value chains, and corporate enterprises with International Accord, Social &amp; ESG,
-                and ISO standards.
+                Practical consultancy, supplier auditing, and certification support helping
+                factories, exporters, and corporate enterprises meet International Accord, Social
+                &amp; ESG, and ISO requirements.
               </p>
               <div className="flex flex-wrap items-center gap-3.5 pt-2">
                 <Link
                   href="/contact/?mode=iso"
                   className="btn-pill group inline-flex items-center gap-3.5 pl-6 pr-2 py-2 rounded-full bg-pine hover:bg-pine-hover text-white text-sm font-semibold"
                 >
-                  <span>Request ISO &amp; compliance scope</span>
+                  <span>Request ISO consultation</span>
                   <span className="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                     <ArrowUpRight size={15} />
                   </span>
@@ -68,7 +68,7 @@ export default function ServicesPage() {
                   href="#iso-systems"
                   className="btn-pill inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/90 hover:bg-white text-pine text-sm font-semibold border border-hairline shadow-xs"
                 >
-                  <span>Browse ISO matrix</span>
+                  <span>View ISO standards</span>
                   <ArrowUpRight size={14} />
                 </a>
               </div>
@@ -113,7 +113,7 @@ export default function ServicesPage() {
         />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <h2 className="font-display text-3xl sm:text-4xl font-bold text-ink">
-            International Accord &amp; Social / ESG Practices
+            Core Compliance Services
           </h2>
 
           <ScrollRevealShell className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -160,16 +160,17 @@ export default function ServicesPage() {
           imageSrc="/images/bg-engineering-blueprints.jpg"
           opacityClass="opacity-[0.26]"
           strength={32}
+          stickyViewport
           tintClass="from-[#EEF4F0]/66 via-[#EEF4F0]/44 to-[#EEF4F0]/70"
         />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="max-w-2xl space-y-3">
             <h2 className="font-display text-3xl sm:text-5xl font-bold text-ink">
-              ISO &amp; Sectoral Standards
+              ISO Management System Standards
             </h2>
             <p className="text-base text-ink-muted leading-relaxed">
-              Lean, auditable management systems crafted around your exact factory and corporate
-              processes.
+              Practical, audit-ready management systems tailored to your daily operations without
+              unnecessary paperwork.
             </p>
           </div>
 
@@ -197,7 +198,7 @@ export default function ServicesPage() {
       {/* Monitoring & Advisory — Zero AI Icon Boxes */}
       <section id="monitoring-auditing" className="relative py-24 bg-[#E8F0EB] border-t border-hairline/70">
         <InteractiveBackdrop
-          imageSrc="/images/bg-global-export-corridor.jpg"
+          imageSrc="/images/bg-cta-emerald-campus.jpg"
           opacityClass="opacity-[0.24]"
           strength={30}
           tintClass="from-[#E8F0EB]/66 via-[#E8F0EB]/44 to-[#E8F0EB]/70"

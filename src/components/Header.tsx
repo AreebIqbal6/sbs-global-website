@@ -196,19 +196,19 @@ export function Header() {
             href="/contact/?mode=audit"
             className="btn-pill inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-pine hover:bg-pine-hover text-white text-[13px] font-semibold"
           >
-            <span>Start assessment</span>
+            <span>Book Consultation</span>
             <ArrowUpRight size={15} strokeWidth={2} />
           </Link>
         </div>
 
         {/* Mobile Menu Trigger */}
         <div className="flex lg:hidden items-center gap-2.5">
-          <Link
-            href="/contact/"
-            className="btn-pill px-3.5 py-2 rounded-md bg-pine text-white text-xs font-semibold"
-          >
-            Consult
-          </Link>
+                  <Link
+                    href="/contact/"
+                    className="btn-pill px-3.5 py-2 rounded-md bg-pine text-white text-xs font-semibold"
+                  >
+                    Contact
+                  </Link>
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}

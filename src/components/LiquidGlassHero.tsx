@@ -45,44 +45,44 @@ const CARD_FROSTED_CONFIG = JSON.stringify({
 const HERO_SLIDES = [
   {
     id: "campus",
-    label: "Architectural Glass",
+    label: "Headquarters",
     src: "/images/hero-liquid-backdrop.jpg",
-    alt: "Sunlit emerald glass architectural facade of modern corporate facility",
-  },
-  {
-    id: "skyway",
-    label: "Global Enterprise Hub",
-    src: "/images/hero-skyway-backdrop.webp",
-    alt: "Modern sunlit glass skybridge and international corporate campus",
+    alt: "Modern glass facade representing SBS Globals regional offices",
   },
   {
     id: "audit",
-    label: "Industrial Engineering",
+    label: "Factory Audits",
     src: "/images/hero-factory-audit.jpg",
     alt: "Industrial compliance engineer reviewing facility technical systems",
+  },
+  {
+    id: "standards",
+    label: "Corporate Offices",
+    src: "/images/bg-advisory-architecture.jpg",
+    alt: "Modern glass consultancy workspace",
   },
 ] as const;
 
 const PRACTICE_CARDS = [
   {
     id: "sbs-glass-p1",
-    code: "Practice 01",
+    code: "Service 01",
     title: "International Accord",
-    desc: "Fire, electrical SLD, structural DEA/LMP, boiler safety & timebound CAP closure for covered factories.",
+    desc: "Fire, electrical, structural, and boiler safety readiness plus Corrective Action Plan (CAP) closure for garment factories.",
     href: "/international-accord/",
   },
   {
     id: "sbs-glass-p2",
-    code: "Practice 02",
-    title: "Social & ESG Advisory",
-    desc: "Human Rights Due Diligence, GRI sustainability, FEBS life-safety & APSCA pre-audit readiness.",
+    code: "Service 02",
+    title: "Social Compliance & ESG",
+    desc: "Human rights due diligence (HRDD), labor compliance audits, GRI sustainability reporting, and building safety readiness.",
     href: "/social-esg/",
   },
   {
     id: "sbs-glass-p3",
-    code: "Practice 03",
-    title: "ISO & Supply Chain",
-    desc: "ISO 9001, 14001, 45001, 50001, 27001 systems, Lead Auditor cohorts & second-party vendor monitoring.",
+    code: "Service 03",
+    title: "ISO & Supplier Audits",
+    desc: "ISO 9001, 14001, 45001, 50001 & 27001 implementation, auditor training, and supplier compliance monitoring.",
     href: "/services/",
   },
 ] as const;
@@ -221,17 +221,17 @@ export function LiquidGlassHero() {
         >
           <div className="relative z-[2] space-y-5">
             <p className="text-[11px] sm:text-xs font-mono uppercase tracking-[0.22em] text-emerald-100/95 [text-shadow:0_1px_10px_rgba(0,0,0,0.65)]">
-              Independent Consultancy · Faisalabad &amp; Riyadh
+              Independent Compliance Consultancy · Faisalabad &amp; Riyadh
             </p>
-            <h1 className="text-[clamp(2.2rem,5.4vw,4.35rem)] font-bold text-white leading-[1.05] tracking-[-0.035em] [text-shadow:0_2px_24px_rgba(0,0,0,0.65)]">
-              Compliance Engineered.
+            <h1 className="text-[clamp(2.1rem,5vw,4.15rem)] font-bold text-white leading-[1.06] tracking-[-0.035em] [text-shadow:0_2px_24px_rgba(0,0,0,0.65)]">
+              Factory Safety, ESG &amp; ISO
               <br />
-              Global Markets Unlocked.
+              Compliance Consultancy.
             </h1>
             <p className="text-sm sm:text-base lg:text-[17px] text-white/95 max-w-2xl mx-auto leading-relaxed font-medium [text-shadow:0_1px_12px_rgba(0,0,0,0.7)]">
-              Independent technical advisory guiding textile mills, garment exporters, and
-              industrial enterprises through International Accord, Social &amp; ESG compliance, and
-              ISO management systems.
+              We help textile mills, garment exporters, and industrial facilities prepare for
+              International Accord inspections, buyer social and ESG audits, and ISO management
+              system certifications.
             </p>
           </div>
         </div>

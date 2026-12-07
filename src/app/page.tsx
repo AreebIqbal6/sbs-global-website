@@ -60,10 +60,10 @@ export default function HomePage() {
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-10 space-y-2.5">
             <p className="text-xs font-mono uppercase tracking-[0.18em] text-viridian">
-              Core Advisory Divisions
+              Core Services
             </p>
             <h2 className="text-3xl sm:text-4xl font-bold text-ink leading-tight">
-              Inspect our practice scopes &amp; typical turnaround
+              Our core services and typical project timelines
             </h2>
           </div>
           <InteractiveConsultancyConsole />
@@ -83,16 +83,16 @@ export default function HomePage() {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
             <div className="max-w-3xl space-y-3.5">
               <p className="text-xs font-mono uppercase tracking-[0.18em] text-viridian">
-                Flagship Practice 01
+                Service 01 · Garment &amp; Textile Safety
               </p>
               <h2 className="text-3xl sm:text-5xl font-bold text-ink leading-[1.06]">
                 International Accord &amp; Pakistan Accord{" "}
                 <span className="text-pine">Consultancy.</span>
               </h2>
               <p className="text-base sm:text-lg text-ink-muted leading-relaxed">
-                We prepare covered and prospective factories across all four Accord engineering
-                disciplines, manage timebound Corrective Action Plan (CAP) remediation, and train
-                joint worker-management Safety Committees before official inspections.
+                We prepare factories across all four Accord safety areas—fire, electrical,
+                structural, and boiler—manage Corrective Action Plan (CAP) remediation, and train
+                Safety Committees before official inspections.
               </p>
             </div>
 
@@ -100,7 +100,7 @@ export default function HomePage() {
               href="/international-accord/"
               className="btn-pill inline-flex items-center gap-2.5 px-6 py-3 rounded-md bg-pine hover:bg-pine-hover text-white text-sm font-semibold shrink-0 self-start lg:self-end"
             >
-              <span>Inspect Accord practice</span>
+              <span>View Accord services</span>
               <ArrowUpRight size={15} />
             </Link>
           </div>
@@ -134,12 +134,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. SOCIAL COMPLIANCE & ESG ADVISORY — TRUE STICKY SPLIT CHAPTER (NO overflow-hidden on section!) */}
+      {/* 5. SOCIAL COMPLIANCE & ESG ADVISORY — TRUE STICKY SPLIT CHAPTER */}
       <section className="relative py-24 sm:py-32 bg-[#EAF2ED] border-b border-hairline">
         <InteractiveBackdrop
           imageSrc="/images/bg-textile-loom-studio.jpg"
           opacityClass="opacity-[0.24]"
           strength={34}
+          stickyViewport
           tintClass="from-[#EAF2ED]/66 via-[#EAF2ED]/44 to-[#EAF2ED]/70"
         />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -150,16 +151,16 @@ export default function HomePage() {
               className="lg:col-span-5 lg:sticky lg:top-28 space-y-6"
             >
               <p className="text-xs font-mono uppercase tracking-[0.18em] text-viridian">
-                Flagship Practice 02
+                Service 02 · Social Compliance &amp; ESG
               </p>
               <h2 className="text-3xl sm:text-5xl font-bold text-ink leading-[1.06]">
-                Social Compliance &amp;{" "}
-                <span className="text-pine">ESG Readiness, End to End.</span>
+                Social Compliance, Labor Rights &amp;{" "}
+                <span className="text-pine">ESG Preparation.</span>
               </h2>
               <p className="text-base sm:text-[17px] text-ink-muted leading-relaxed">
-                Global buyer audits evaluate your entire social, environmental, and life-safety
-                posture through APSCA-registered auditors. SBS Globals closes every gap across all
-                five HRDD, ESG, and life-safety pillars before third-party verification begins.
+                International buyers audit your labor practices, environmental controls, and
+                building safety through independent APSCA auditors. SBS Globals helps your team
+                identify and fix compliance gaps before official audits take place.
               </p>
 
               <div className="rounded-xl overflow-hidden border border-hairline shadow-sm">
@@ -177,7 +178,7 @@ export default function HomePage() {
                   href="/social-esg/"
                   className="btn-pill inline-flex items-center gap-2 px-6 py-3 rounded-md bg-pine hover:bg-pine-hover text-white text-sm font-semibold"
                 >
-                  <span>Explore all 5 Social &amp; ESG domains</span>
+                  <span>View Social &amp; ESG services</span>
                   <ArrowUpRight size={15} />
                 </Link>
               </div>
@@ -226,21 +227,22 @@ export default function HomePage() {
           imageSrc="/images/bg-global-export-corridor.jpg"
           opacityClass="opacity-[0.22]"
           strength={34}
+          stickyViewport
           tintClass="from-[#E6EFEA]/68 via-[#E6EFEA]/46 to-[#E6EFEA]/72"
         />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="max-w-3xl space-y-3.5">
             <p className="text-xs font-mono uppercase tracking-[0.18em] text-viridian">
-              Regional Presence &amp; Standards
+              Regional Offices &amp; ISO Standards
             </p>
             <h2 className="text-3xl sm:text-5xl font-bold text-ink leading-[1.06]">
-              Advisory, ISO Systems &amp; Global Corridors{" "}
-              <span className="text-pine">Built for Real Plants.</span>
+              ISO Management Systems &amp;{" "}
+              <span className="text-pine">Regional Operations.</span>
             </h2>
             <p className="text-base sm:text-lg text-ink-muted leading-relaxed">
-              Inspect our active compliance corridors across Pakistan, Saudi Arabia, and European
-              buyer networks — paired with frosted liquid glass ISO system scoping and on-ground
-              factory training.
+              Our consultants operate from Faisalabad and Riyadh to support exporters supplying
+              European, UK, US, and GCC buyers with ISO certifications, supplier audits, and
+              on-site staff training.
             </p>
           </div>
 
@@ -284,15 +286,15 @@ export default function HomePage() {
                     Training &amp; Capacity Building
                   </h3>
                   <p className="text-sm text-white leading-relaxed [text-shadow:0_1px_12px_rgba(0,0,0,0.9)]">
-                    Lead Auditor, Internal Auditor, Accord Safety Committee preparation, and
-                    dialogue-based action learning for shop-floor productivity.
+                    Practical ISO Lead Auditor, Internal Auditor, Accord Safety Committee, and
+                    workplace safety courses delivered on-site for your staff.
                   </p>
                 </div>
                 <Link
                   href="/training/"
                   className="inline-flex items-center gap-1.5 self-start px-4 py-2 rounded-md bg-[#072E1E]/90 hover:bg-[#072E1E] text-white text-sm font-semibold shadow-sm transition-colors"
                 >
-                  <span>View curriculum tracks</span>
+                  <span>View training courses</span>
                   <ArrowUpRight size={15} />
                 </Link>
               </div>
@@ -312,15 +314,15 @@ export default function HomePage() {
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="max-w-2xl space-y-3">
             <p className="text-xs font-mono uppercase tracking-[0.18em] text-viridian">
-              Scope Planner
+              Project Planner
             </p>
             <h2 className="text-3xl sm:text-5xl font-bold text-ink leading-[1.08]">
-              Plan Your Roadmap Before{" "}
-              <span className="text-pine">Inspectors Arrive.</span>
+              Estimate Your Compliance Timeline{" "}
+              <span className="text-pine">&amp; Deliverables.</span>
             </h2>
             <p className="text-base text-ink-muted leading-relaxed">
-              Preview realistic timelines and deliverables for International Accord, Social &amp;
-              ESG compliance, a combined export pack, or ISO management systems.
+              Select your target standard and factory size to see typical timelines, stages, and
+              deliverables for International Accord, Social &amp; ESG, or ISO consultancy.
             </p>
           </div>
           <ReadinessScopeFinder />
@@ -338,14 +340,14 @@ export default function HomePage() {
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-4 space-y-5 lg:sticky lg:top-28">
             <p className="text-xs font-mono uppercase tracking-[0.18em] text-viridian">
-              Governance &amp; Independence
+              Frequently Asked Questions
             </p>
             <h2 className="text-3xl sm:text-4xl font-bold text-ink leading-tight">
-              Clear answers on scope &amp; independence
+              Common questions about our consultancy
             </h2>
             <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
-              Everything plant directors and compliance teams ask before initiating a pre-inspection
-              or ESG consultancy engagement.
+              Straightforward answers on how we work, which regions we cover, and how our
+              independent consultancy fits with official audits.
             </p>
           </div>
 
@@ -372,19 +374,18 @@ export default function HomePage() {
               <div className="relative z-[2] flex flex-col lg:flex-row lg:items-end justify-between gap-8 text-white">
                 <div className="max-w-2xl space-y-4">
                   <h2 className="text-3xl sm:text-5xl font-bold leading-[1.06] [text-shadow:0_2px_20px_rgba(0,0,0,0.65)]">
-                    Ready to close every compliance gap with confidence?
+                    Need a pre-inspection audit or ISO consultation?
                   </h2>
                   <p className="text-base sm:text-lg text-white/90 leading-relaxed [text-shadow:0_1px_10px_rgba(0,0,0,0.65)]">
-                    Engage SBS Globals for a confidential International Accord, Social &amp; ESG, or
-                    ISO baseline assessment — backed by on-ground engineers in Faisalabad and
-                    Riyadh.
+                    Speak directly with our engineers and compliance consultants in Faisalabad or
+                    Riyadh to review your facility requirements and schedule a baseline assessment.
                   </p>
                 </div>
                 <Link
                   href="/contact/?mode=audit"
                   className="btn-pill inline-flex items-center gap-2.5 px-7 py-3.5 rounded-md bg-white hover:bg-mint-soft text-pine-deep text-sm font-semibold shrink-0 self-start lg:self-end shadow-md"
                 >
-                  <span>Start factory assessment</span>
+                  <span>Book a consultation</span>
                   <ArrowUpRight size={16} />
                 </Link>
               </div>

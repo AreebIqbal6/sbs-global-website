@@ -29,10 +29,10 @@ export function ReadinessScopeFinder() {
       <div className="lg:col-span-5 p-6 sm:p-8 lg:p-9 bg-sage-mist border-b lg:border-b-0 lg:border-r border-hairline space-y-7">
         <div className="space-y-2">
           <h3 className="text-2xl sm:text-3xl font-bold text-ink leading-tight">
-            Configure your compliance roadmap
+            Preview your project plan
           </h3>
           <p className="text-sm text-ink-muted leading-relaxed">
-            Choose your target standard and facility scale to preview typical SBS Globals phases
+            Select your compliance requirement and workforce size to see typical timelines, stages,
             and deliverables.
           </p>
         </div>
@@ -158,13 +158,13 @@ export function ReadinessScopeFinder() {
             href={activeProfile.recommendedRoute}
             className="text-sm font-semibold text-pine hover:underline underline-offset-4"
           >
-            Read full practice overview
+            View full service details
           </Link>
           <Link
             href={contactHref}
             className="btn-pill inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-pine hover:bg-pine-hover text-white text-xs sm:text-sm font-semibold"
           >
-            <span>Request proposal for this scope</span>
+            <span>Request a quote for this plan</span>
             <ArrowUpRight size={15} />
           </Link>
         </div>

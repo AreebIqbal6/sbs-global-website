@@ -38,13 +38,13 @@ export default function ContactPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-7 space-y-5">
               <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.85rem] font-bold text-ink leading-[1.04]">
-                Start your compliance{" "}
-                <span className="text-pine">engagement today.</span>
+                Request an Audit or{" "}
+                <span className="text-pine">Consultation.</span>
               </h1>
               <p className="text-base sm:text-lg text-ink-muted max-w-2xl leading-relaxed">
-                Connect directly with our engineering and advisory desks in Faisalabad and Riyadh to
-                schedule a pre-inspection assessment, CAP remediation review, or corporate training
-                cohort.
+                Speak directly with our consultants in Faisalabad or Riyadh to schedule a
+                pre-inspection audit, CAP remediation review, ISO consultation, or on-site staff
+                training.
               </p>
             </div>
 
@@ -52,29 +52,29 @@ export default function ContactPage() {
               <div className="bezel-shell">
                 <div className="bezel-core overflow-hidden">
                   <img
-                    src="/images/hero-liquid-backdrop.jpg"
-                    alt="SBS Globals regional consultancy hubs in Faisalabad and Riyadh"
-                    width={960}
-                    height={720}
+                    src="/images/bg-advisory-architecture.jpg"
+                    alt="SBS Globals regional consultancy offices in Faisalabad and Riyadh"
+                    width={1920}
+                    height={1080}
                     fetchPriority="high"
-                    className="w-full h-44 object-cover"
+                    className="w-full h-56 object-cover"
                   />
                   <div className="p-6 grid grid-cols-2 gap-4 bg-pine-deep text-white">
                     <div>
                       <p className="font-display text-xl font-bold text-emerald-300">&lt; 24 Hours</p>
-                      <p className="text-xs text-emerald-100/80 mt-0.5">Technical Desk SLA</p>
+                      <p className="text-xs text-emerald-100/80 mt-0.5">Reply Time</p>
                     </div>
                     <div>
-                      <p className="font-display text-xl font-bold text-emerald-300">2 Desks</p>
-                      <p className="text-xs text-emerald-100/80 mt-0.5">Faisalabad HQ · Riyadh</p>
+                      <p className="font-display text-xl font-bold text-emerald-300">2 Offices</p>
+                      <p className="text-xs text-emerald-100/80 mt-0.5">Faisalabad · Riyadh</p>
                     </div>
                     <div>
-                      <p className="font-display text-xl font-bold text-emerald-300">4 Modes</p>
-                      <p className="text-xs text-emerald-100/80 mt-0.5">Audit · Cohort · ISO · Desk</p>
+                      <p className="font-display text-xl font-bold text-emerald-300">4 Services</p>
+                      <p className="text-xs text-emerald-100/80 mt-0.5">Audit · Training · ISO · General</p>
                     </div>
                     <div>
                       <p className="font-display text-xl font-bold text-emerald-300">NDA Ready</p>
-                      <p className="text-xs text-emerald-100/80 mt-0.5">Confidential File Handling</p>
+                      <p className="text-xs text-emerald-100/80 mt-0.5">Strict Confidentiality</p>
                     </div>
                   </div>
                 </div>
@@ -86,9 +86,10 @@ export default function ContactPage() {
 
       <section className="relative py-12 sm:py-20 bg-[#E8F0EB] border-t border-hairline/70">
         <InteractiveBackdrop
-          imageSrc="/images/bg-advisory-architecture.jpg"
-          opacityClass="opacity-[0.25]"
+          imageSrc="/images/bg-engineering-blueprints.jpg"
+          opacityClass="opacity-[0.24]"
           strength={32}
+          stickyViewport
           tintClass="from-[#E8F0EB]/66 via-[#E8F0EB]/44 to-[#E8F0EB]/70"
         />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">

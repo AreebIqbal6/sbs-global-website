@@ -140,15 +140,15 @@ export default function SocialEsgPage() {
       {/* Narrative Context */}
       <section className="relative py-20 bg-[#E8F0EB] border-t border-hairline/70">
         <InteractiveBackdrop
-          imageSrc="/images/bg-global-export-corridor.jpg"
-          opacityClass="opacity-[0.25]"
+          imageSrc="/images/bg-cta-emerald-campus.jpg"
+          opacityClass="opacity-[0.24]"
           strength={32}
           tintClass="from-[#E8F0EB]/66 via-[#E8F0EB]/44 to-[#E8F0EB]/70"
         />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-5">
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-ink leading-tight">
-              Preparing your teams for APSCA-aligned social, ESG &amp; life-safety verification
+              Preparing your facility for buyer social, ESG &amp; safety audits
             </h2>
           </div>
           <div className="lg:col-span-7 space-y-4 text-base text-ink-muted leading-relaxed">
@@ -170,12 +170,13 @@ export default function SocialEsgPage() {
           imageSrc="/images/bg-textile-loom-studio.jpg"
           opacityClass="opacity-[0.24]"
           strength={30}
+          stickyViewport
           tintClass="from-[#EEF4F0]/66 via-[#EEF4F0]/46 to-[#EEF4F0]/72"
         />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="max-w-2xl space-y-3">
             <h2 className="font-display text-3xl sm:text-5xl font-bold text-ink leading-tight">
-              Five Social Compliance &amp; ESG Advisory Domains
+              Five Social Compliance &amp; ESG Service Areas
             </h2>
           </div>
 

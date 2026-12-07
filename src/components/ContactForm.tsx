@@ -52,10 +52,10 @@ const MODE_META: Record<
   },
   advisory: {
     label: "Regional Desk",
-    heading: "Speak Directly With Our Regional Advisory Desk",
+    heading: "Contact Our Faisalabad or Riyadh Office",
     subtitle:
-      "Connect with our Faisalabad HQ or Riyadh GCC office for general corporate compliance inquiries.",
-    submitLabel: "Send desk inquiry",
+      "Speak directly with our consultants in Faisalabad or Riyadh for general compliance, audit, or ISO questions.",
+    submitLabel: "Send inquiry",
     icon: Building2,
   },
 };
@@ -576,7 +576,7 @@ export function ContactForm() {
 
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
           <p className="text-xs text-ink-muted">
-            Confidential NDA available upon request · 24-hour desk response SLA.
+            All inquiries are kept confidential · NDA available on request · Response within 24 hours.
           </p>
           <button
             type="submit"

@@ -23,7 +23,7 @@ export function Footer() {
                 href="/contact/"
                 className="btn-pill group inline-flex items-center gap-3 pl-5 pr-1.5 py-1.5 rounded-full bg-white text-pine-deep text-xs font-semibold hover:bg-mint-soft"
               >
-                <span>Start an advisory brief</span>
+                <span>Request a consultation</span>
                 <span className="w-7 h-7 rounded-full bg-pine-deep/10 flex items-center justify-center transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                   <ArrowUpRight size={14} />
                 </span>
@@ -34,7 +34,7 @@ export function Footer() {
           {/* Consultancy Practices */}
           <div className="lg:col-span-3 space-y-4">
             <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-emerald-300/80">
-              Consultancy Practices
+              Services
             </h2>
             <ul className="space-y-3 text-sm text-emerald-50/85">
               <li>
@@ -76,7 +76,7 @@ export function Footer() {
           {/* Firm */}
           <div className="lg:col-span-2 space-y-4">
             <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-emerald-300/80">
-              Firm
+              Company
             </h2>
             <ul className="space-y-3 text-sm text-emerald-50/85">
               <li>
@@ -105,7 +105,7 @@ export function Footer() {
           {/* Regional Hubs */}
           <div className="lg:col-span-3 space-y-4">
             <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-emerald-300/80">
-              Regional Desks
+              Our Offices
             </h2>
             <div className="space-y-4 text-xs text-emerald-100/80 leading-relaxed">
               <div className="space-y-1">

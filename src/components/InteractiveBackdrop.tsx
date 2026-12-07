@@ -11,6 +11,7 @@ interface InteractiveBackdropProps {
   tintClass?: string;
   objectPositionClass?: string;
   priority?: boolean;
+  stickyViewport?: boolean;
 }
 
 /**
@@ -29,6 +30,7 @@ export function InteractiveBackdrop({
   tintClass = "from-[#F2F7F4]/62 via-[#F2F7F4]/40 to-[#F2F7F4]/66",
   objectPositionClass = "object-center",
   priority = false,
+  stickyViewport = false,
 }: InteractiveBackdropProps) {
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -80,13 +82,9 @@ export function InteractiveBackdrop({
     };
   }, [rawX, rawY, orbRawX, orbRawY, strength]);
 
-  return (
-    <div
-      ref={containerRef}
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-0 overflow-hidden select-none z-0"
-    >
-      {/* Layer 1: Clearly visible mouse-gliding editorial photography (natural proportion, zero stretch) */}
+  const layers = (
+    <>
+      {/* Layer 1: Natural-proportion mouse-gliding photography (zero stretching) */}
       <motion.div
         style={{ x: springX, y: springY }}
         className="absolute -inset-10 will-change-transform"
@@ -100,7 +98,7 @@ export function InteractiveBackdrop({
         />
       </motion.div>
 
-      {/* Layer 2: Subtle opposing-parallax architectural engineering grid */}
+      {/* Layer 2: Subtle opposing-parallax architectural grid */}
       <motion.div
         style={{
           x: gridX,
@@ -123,8 +121,30 @@ export function InteractiveBackdrop({
         className="absolute top-0 left-0 w-[480px] h-[480px] rounded-full will-change-transform"
       />
 
-      {/* Balanced soft readability tint (keeps photography clearly visible while cards pop crisply) */}
+      {/* Balanced readability veil */}
       <div className={`absolute inset-0 bg-gradient-to-b ${tintClass}`} />
+    </>
+  );
+
+  if (stickyViewport) {
+    return (
+      <div
+        ref={containerRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 select-none z-0 overflow-x-clip"
+      >
+        <div className="sticky top-0 h-[100dvh] w-full overflow-hidden">{layers}</div>
+      </div>
+    );
+  }
+
+  return (
+    <div
+      ref={containerRef}
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 overflow-hidden select-none z-0"
+    >
+      {layers}
     </div>
   );
 }

@@ -25,7 +25,7 @@ const CONSOLE_TABS: ConsoleTab[] = [
     label: "International Accord",
     headline: "International Accord & Pakistan Accord Consultancy",
     summary:
-      "End-to-end engineering readiness and Corrective Action Plan (CAP) remediation for textile and garment factories inspected under the legally binding International Accord.",
+      "On-site technical audits, remediation planning, and Corrective Action Plan (CAP) closure for garment and textile factories inspected under the International Accord.",
     image: "/images/pillar-structural-safety.jpg",
     imageAlt: "Industrial structural and safety engineers evaluating factory compliance",
     turnaround: "8 – 16 Weeks",
@@ -43,7 +43,7 @@ const CONSOLE_TABS: ConsoleTab[] = [
     label: "Social & ESG",
     headline: "Social Compliance, HRDD & ESG Readiness",
     summary:
-      "Dedicated consultancy aligning exporters and manufacturing supply chains with global buyer human rights, environmental, and life-safety benchmarks ahead of APSCA-registered assessments.",
+      "Practical consultancy helping exporters and factories meet international buyer labor, environmental, and building safety requirements ahead of APSCA social audits.",
     image: "/images/esg-compliance-advisory.jpg",
     imageAlt: "ESG sustainability and social compliance advisory workspace",
     turnaround: "6 – 12 Weeks",
@@ -61,13 +61,13 @@ const CONSOLE_TABS: ConsoleTab[] = [
     label: "ISO Management Systems",
     headline: "Integrated ISO 9001, 14001, 45001 & 50001 Systems",
     summary:
-      "Lean, shop-floor-ready management systems engineered for manufacturing, textile wet processing, chemical, medical device, and GCC corporate enterprises.",
+      "Practical ISO management systems built around your daily factory and office operations—covering manufacturing, textiles, chemicals, medical devices, and corporate services.",
     image: "/images/hero-factory-audit.jpg",
     imageAlt: "Quality and industrial engineering review inside a modern facility",
     turnaround: "8 – 14 Weeks",
     coverage: "ISO 9001 · 14001 · 45001 · 50001 · 27001",
     checkpoints: [
-      "Process mapping, risk registers, and legal compliance matrices without binder bloat",
+      "Process mapping, risk registers, and legal compliance checklists without unnecessary paperwork",
       "Energy baselines (ISO 50001), ISMS Annex A (ISO 27001), HACCP & FSC readiness",
       "Full internal audit execution and certification stage accompaniment",
     ],
@@ -166,7 +166,7 @@ export function InteractiveConsultancyConsole() {
               <div className="pt-4 border-t border-hairline flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-ink-muted">
                 <span className="inline-flex items-center gap-1.5">
                   <Clock size={14} className="text-pine" />
-                  Typical track:{" "}
+                  Typical timeline:{" "}
                   <strong className="text-ink font-semibold">{current.turnaround}</strong>
                 </span>
                 <span className="inline-flex items-center gap-1.5">

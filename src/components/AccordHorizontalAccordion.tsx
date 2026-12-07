@@ -147,7 +147,7 @@ export function AccordHorizontalAccordion() {
                         : "opacity-0 -translate-y-1 duration-100 delay-0 pointer-events-none"
                     }`}
                   >
-                    <span>Full engineering scope</span>
+                    <span>View full details</span>
                     <ArrowUpRight size={14} />
                   </Link>
                 </div>
@@ -213,7 +213,7 @@ export function AccordHorizontalAccordion() {
                     <h3 className="text-lg xl:text-xl font-bold leading-snug">
                       {visual.shortTitle}
                     </h3>
-                    <p className="text-xs text-emerald-200/80">Inspect scope</p>
+                    <p className="text-xs text-emerald-200/80">View details</p>
                   </div>
                 </div>
               </div>

@@ -18,24 +18,24 @@ export const metadata: Metadata = {
 
 const METHODOLOGY = [
   {
-    title: "Baseline Diagnostic & Floor Reality",
+    title: "On-Site Baseline Audit",
     detail:
-      "We begin directly on the production floor — evaluating fire, electrical, structural, boiler, labor, and ISO controls against exact buyer and statutory expectations.",
+      "We inspect your facility first-hand—reviewing fire, electrical, structural, boiler, labor, and ISO controls against exact buyer and regulatory requirements.",
   },
   {
-    title: "Prioritized Engineering Roadmap",
+    title: "Prioritized Remediation Plan",
     detail:
-      "Every finding is sequenced by life-safety severity, buyer timeline, and capital efficiency so leadership invests in lasting fixes.",
+      "Every finding is organized by safety priority, buyer deadline, and practical cost so your management team fixes what matters most first.",
   },
   {
-    title: "Hands-On Remediation & Training",
+    title: "Implementation & Staff Training",
     detail:
-      "Our engineers and facilitators work alongside your EHS, HR, and maintenance teams to close CAP actions, build lean SOPs, and prepare Safety Committees.",
+      "Our engineers and trainers work alongside your EHS, HR, and maintenance teams to close CAP actions, write clear SOPs, and train Safety Committees.",
   },
   {
-    title: "Evidence-Backed Mock Verification",
+    title: "Pre-Audit Mock Verification",
     detail:
-      "Prior to official International Accord, social/ESG, or third-party certification visits, we execute a full mock audit to eliminate surprises.",
+      "Before official International Accord, social/ESG, or third-party ISO certification audits, we run a full mock audit so there are no surprises.",
   },
 ] as const;
 
@@ -69,14 +69,13 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-7 space-y-5">
               <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.85rem] font-bold text-ink leading-[1.04]">
-                Independent advisory grounded in{" "}
-                <span className="text-pine">technical integrity.</span>
+                Independent Compliance &amp;{" "}
+                <span className="text-pine">Management Systems Consultancy.</span>
               </h1>
               <p className="text-base sm:text-lg text-ink-muted leading-relaxed max-w-2xl">
-                SBS Globals brings together management systems consultants, safety engineers,
-                auditors, and corporate trainers to help organizations integrate business
-                essentials, close global buyer compliance gaps, and build enduring operational
-                resilience.
+                SBS Globals brings together safety engineers, management systems consultants,
+                auditors, and corporate trainers to help factories and businesses meet international
+                safety, social compliance, and ISO standards.
               </p>
             </div>
             <div className="lg:col-span-5">
@@ -114,7 +113,7 @@ export default function AboutPage() {
       {/* Mission, Vision, Independence — Zero AI Icon Boxes */}
       <section className="relative py-20 bg-[#E8F0EB] border-t border-hairline/70">
         <InteractiveBackdrop
-          imageSrc="/images/bg-governance-atrium.jpg"
+          imageSrc="/images/bg-cta-emerald-campus.jpg"
           opacityClass="opacity-[0.24]"
           strength={32}
           tintClass="from-[#E8F0EB]/66 via-[#E8F0EB]/44 to-[#E8F0EB]/70"
@@ -162,7 +161,7 @@ export default function AboutPage() {
         />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <h2 className="font-display text-3xl sm:text-5xl font-bold text-ink max-w-2xl leading-tight">
-            Four-Phase Execution Methodology
+            How We Work — Four Clear Steps
           </h2>
 
           <ScrollRevealShell className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -217,8 +216,8 @@ export default function AboutPage() {
 
       <section className="relative py-20 bg-[#EEF4F0] border-t border-hairline/70">
         <InteractiveBackdrop
-          imageSrc="/images/bg-global-export-corridor.jpg"
-          opacityClass="opacity-[0.26]"
+          imageSrc="/images/bg-iso-precision-lab.jpg"
+          opacityClass="opacity-[0.24]"
           strength={32}
           tintClass="from-[#EEF4F0]/64 via-[#EEF4F0]/42 to-[#EEF4F0]/68"
         />

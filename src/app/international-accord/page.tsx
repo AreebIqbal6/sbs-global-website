@@ -148,7 +148,7 @@ export default function InternationalAccordPage() {
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-5">
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-ink leading-tight">
-              Turning complex Accord inspection reports into verified CAP closure
+              Turning Accord inspection findings into completed CAP closures
             </h2>
           </div>
           <div className="lg:col-span-7 space-y-4 text-base text-ink-muted leading-relaxed">
@@ -169,16 +169,17 @@ export default function InternationalAccordPage() {
           imageSrc="/images/bg-compliance-inspection.jpg"
           opacityClass="opacity-[0.22]"
           strength={30}
+          stickyViewport
           tintClass="from-[#EEF4F0]/68 via-[#EEF4F0]/48 to-[#EEF4F0]/72"
         />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="max-w-2xl space-y-3">
             <h2 className="font-display text-3xl sm:text-5xl font-bold text-ink leading-tight">
-              Four Mandatory Engineering Disciplines
+              Four Core Accord Safety Areas
             </h2>
             <p className="text-base text-ink-muted">
-              Every engineering pillar audited under the International Accord and Pakistan Accord
-              Building Standard — delivered with complete remediation documentation.
+              Every engineering discipline inspected under the International Accord and Pakistan
+              Accord Building Standard—backed by full remediation documentation.
             </p>
           </div>
 
@@ -188,7 +189,7 @@ export default function InternationalAccordPage() {
               return (
                 <div key={pillar.code} data-scroll-item>
                   <SpotlightCard innerClassName="overflow-hidden flex flex-col h-full">
-                    <div className="relative h-52 w-full overflow-hidden">
+                    <div className="relative aspect-[16/9] w-full overflow-hidden">
                       <img
                         src={visual.img}
                         alt={pillar.title}
