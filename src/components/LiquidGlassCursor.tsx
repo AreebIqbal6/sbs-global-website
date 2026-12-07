@@ -2,9 +2,9 @@
 
 import React, { useEffect, useRef, useState } from "react";
 
-const CANVAS_CSS = 54;
-const HOTSPOT_X = 12;
-const HOTSPOT_Y = 11;
+const CANVAS_CSS = 40;
+const HOTSPOT_X = 9;
+const HOTSPOT_Y = 8;
 
 const VS_CURSOR = `
 attribute vec2 a_pos;
@@ -60,13 +60,13 @@ float sdPoly4(vec2 p, vec2 v0, vec2 v1, vec2 v2, vec2 v3) {
   return s * sqrt(d);
 }
 
-// Compact ~21x22px sleek concave-chevron pointer (hotspot tip precisely at local (0,0))
+// Exact native OS pointer dimensions (~14x16px sculpted bevel arrow, hotspot tip at (0,0))
 float cursorSDF(vec2 localP) {
-  vec2 tip = vec2(1.7, 1.7);
-  vec2 rightWing = vec2(19.6, 8.8);
-  vec2 notch = vec2(10.5, 11.7);
-  vec2 bottomWing = vec2(7.6, 20.6);
-  return sdPoly4(localP, tip, rightWing, notch, bottomWing) - 1.65;
+  vec2 tip = vec2(1.1, 1.1);
+  vec2 rightWing = vec2(13.0, 6.0);
+  vec2 notch = vec2(6.9, 8.2);
+  vec2 bottomWing = vec2(5.0, 14.5);
+  return sdPoly4(localP, tip, rightWing, notch, bottomWing) - 1.1;
 }
 
 float bevelHeight(float d, float zR) {
@@ -79,24 +79,24 @@ void main() {
   vec2 p = v_px - u_hotspot;
   float sdf = cursorSDF(p);
 
-  // Crisp subtle drop shadow
+  // Subtle native-scale contact drop shadow
   if (sdf > 0.0) {
-    float sdfShadow = cursorSDF(p - vec2(0.5, 1.5));
-    float d = max(sdfShadow - 0.25, 0.0);
-    float outerShadow = exp(-d * d / 18.0) * 0.22;
-    float contactShadow = exp(-d * 0.65) * 0.16;
+    float sdfShadow = cursorSDF(p - vec2(0.4, 1.1));
+    float d = max(sdfShadow - 0.15, 0.0);
+    float outerShadow = exp(-d * d / 10.0) * 0.20;
+    float contactShadow = exp(-d * 0.9) * 0.16;
     float shadowAlpha = outerShadow + contactShadow;
     if (shadowAlpha < 0.004) discard;
     gl_FragColor = vec4(0.02, 0.06, 0.04, shadowAlpha);
     return;
   }
 
-  float mask = 1.0 - smoothstep(-0.9, 0.3, sdf);
+  float mask = 1.0 - smoothstep(-0.75, 0.25, sdf);
   float inside = -sdf;
-  float zR = 4.6;
+  float zR = 3.2;
 
   // Analytical bevel normal
-  float e = 0.65;
+  float e = 0.5;
   float hC = bevelHeight(inside, zR);
   float hR = bevelHeight(-cursorSDF(p + vec2(e, 0.0)), zR);
   float hL = bevelHeight(-cursorSDF(p - vec2(e, 0.0)), zR);
@@ -112,15 +112,15 @@ void main() {
   float ior = 1.5;
   float refrPow = 1.0 - 1.0 / ior;
   float thickNorm = (hC * 2.0) / (zR * 2.0);
-  float refrStrength = mix(0.86, 1.12, u_hover) * (1.0 - u_press * 0.15);
-  vec2 refrPx = (hGrad * refrPow * (2.0 + thickNorm * 0.55)) * refrStrength * 10.5;
-  refrPx += (vec2(9.5, 9.5) - p) * 0.13 * depth;
+  float refrStrength = mix(0.86, 1.10, u_hover) * (1.0 - u_press * 0.12);
+  vec2 refrPx = (hGrad * refrPow * (2.0 + thickNorm * 0.55)) * refrStrength * 7.8;
+  refrPx += (vec2(6.5, 6.5) - p) * 0.13 * depth;
 
   vec2 pxToUV = vec2(1.0, -1.0) / u_size;
   vec2 baseUV = clamp(v_uv + refrPx * pxToUV, vec2(0.02), vec2(0.98));
 
   // RGB Chromatic dispersion along bevel normal
-  float chromaScale = (0.16 + u_hover * 0.06) * 16.0 * (edge * 0.8 + 0.2);
+  float chromaScale = (0.16 + u_hover * 0.06) * 12.0 * (edge * 0.8 + 0.2);
   vec2 caUV = N.xy * chromaScale * pxToUV;
 
   vec2 bOff = vec2(1.2 / u_size);
@@ -163,14 +163,14 @@ void main() {
   col += vec3(0.96, 0.99, 1.0) * (sp1 + sp2 + sp3) * (0.60 + u_hover * 0.18);
 
   // Crisp optical bevel edge contour for instant legibility on both white and dark sections
-  float rimStroke = smoothstep(-1.7, -0.8, sdf) * (1.0 - smoothstep(-0.55, 0.1, sdf));
+  float rimStroke = smoothstep(-1.35, -0.6, sdf) * (1.0 - smoothstep(-0.4, 0.08, sdf));
   vec3 darkOutline = vec3(0.04, 0.16, 0.11);
   vec3 lightRim = vec3(0.95, 0.99, 0.97);
-  col = mix(col, darkOutline, rimStroke * smoothstep(0.40, 0.84, bgLum) * 0.62);
-  col += lightRim * rimStroke * (0.45 + (1.0 - bgLum) * 0.45);
+  col = mix(col, darkOutline, rimStroke * smoothstep(0.40, 0.84, bgLum) * 0.65);
+  col += lightRim * rimStroke * (0.48 + (1.0 - bgLum) * 0.45);
 
-  float outerLip = smoothstep(-0.95, -0.25, sdf);
-  col = mix(col, mix(lightRim, darkOutline, smoothstep(0.48, 0.86, bgLum) * 0.58), outerLip * 0.48);
+  float outerLip = smoothstep(-0.8, -0.2, sdf);
+  col = mix(col, mix(lightRim, darkOutline, smoothstep(0.48, 0.86, bgLum) * 0.60), outerLip * 0.5);
 
   gl_FragColor = vec4(clamp(col, 0.0, 1.0), mask);
 }
@@ -667,7 +667,7 @@ export function LiquidGlassCursor() {
   }, []);
 
   const isShown = supported && visible && !overTextInput;
-  const targetScale = !isShown ? 0.22 : pressed ? 0.86 : hoverInteractive ? 1.14 : 1;
+  const targetScale = !isShown ? 0.22 : pressed ? 0.9 : hoverInteractive ? 1.08 : 1;
 
   return (
     <div
